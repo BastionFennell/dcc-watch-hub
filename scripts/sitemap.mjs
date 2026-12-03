@@ -68,8 +68,15 @@ async function main() {
   } catch {
     console.warn('sitemap: no crawlers.json; listing the static routes only');
   }
+  // 015: the cast cards are real pages too. No cast file is no cards.
+  let cast = { cast: [] };
+  try {
+    cast = JSON.parse(await readFile(resolve(root, 'public/data/cast.json'), 'utf8'));
+  } catch {
+    /* listed without them */
+  }
   const base = canonicalBase();
-  const routes = routesFor(crawlers);
+  const routes = routesFor(crawlers, cast);
   await writeFile(resolve(dist, 'sitemap.xml'), buildSitemap(routes, base));
   await writeFile(resolve(dist, 'robots.txt'), buildRobots(base));
   console.log(`sitemap: ${routes.length} route(s) under ${base}`);

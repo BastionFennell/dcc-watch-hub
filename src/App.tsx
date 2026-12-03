@@ -17,6 +17,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
  * prerenderer can still render them synchronously.
  */
 import {
+  CardPage,
   CastPage,
   CommunityPage,
   CrawlerPage,
@@ -89,6 +90,8 @@ function AppShell({ embedded }: AppProps) {
               <Route path="/crawlers" element={<CrawlersPage />} />
               <Route path="/crawlers/:id" element={<CrawlerPage />} />
               <Route path="/cast" element={<CastPage />} />
+              {/* 015: a card per cast member. Reached by its code, not the nav. */}
+              <Route path="/card/:id" element={<CardPage />} />
               <Route path="/community" element={<CommunityPage />} />
               {/*
                 `/_og/*`: the share-image frames `scripts/og.mjs` screenshots

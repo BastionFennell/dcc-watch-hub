@@ -9,8 +9,8 @@
       JSON-LD lists aired episodes only. Tests. (FR-1512, FR-1515)
 - [X] T1504 `/ep/:id` upcoming notice; Codex indexes aired episodes and has an empty notice. Tests.
       (FR-1513, FR-1514)
-- [ ] T1505 `CardPage` at `/card/:id`: route, lazy chunk, preload, prerender, sitemap. Tests.
+- [X] T1505 `CardPage` at `/card/:id`: route, lazy chunk, preload, prerender, sitemap. Tests.
       (FR-1500..1505)
-- [ ] T1506 `scripts/build-card-qr.ts` and the `qrcode` devDependency; `predev`/`prebuild`;
+- [X] T1506 `scripts/build-card-qr.ts` and the `qrcode` devDependency; `predev`/`prebuild`;
       `.gitignore`. Test. (FR-1502, FR-1506)
-- [ ] T1507 Full gates and a built-site check at 375 px; decode every QR.
+- [X] T1507 Full gates and a built-site check at 375 px; decode every QR.

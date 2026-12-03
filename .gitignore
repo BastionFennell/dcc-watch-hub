@@ -16,3 +16,7 @@ coverage
 # 012: the compiled crawler dossier. Source lives in content/status/*.json;
 # `npm run build:dossier` (prebuild, predev) regenerates this on every build.
 public/data/dossier/
+
+# 015: the cast cards' QR codes. `npm run build:card-qr` (prebuild, predev)
+# regenerates one per cast member from cast.json and the site URL.
+public/img/card-qr/

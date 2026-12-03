@@ -12,6 +12,7 @@
  * import's commit.
  */
 import {
+  CardPage,
   CastPage,
   CommunityPage,
   CrawlerPage,
@@ -35,6 +36,7 @@ const PRELOADABLE: { preload: () => Promise<void> }[] = [
   CrawlersPage,
   CrawlerPage,
   CastPage,
+  CardPage,
   CommunityPage,
 ];
 

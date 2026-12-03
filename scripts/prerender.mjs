@@ -27,12 +27,29 @@ export function crawlerIdIn(route) {
   return match === null ? null : match[1];
 }
 
-/** Every route to prerender: the static ones, then one page per crawler. */
-export function routesFor(crawlers) {
-  const ids = Array.isArray(crawlers?.crawlers)
-    ? crawlers.crawlers.map((crawler) => crawler?.id).filter((id) => typeof id === 'string' && id !== '')
+/** `/card/madio` -> `madio`; anything else -> `null` (015). */
+export function cardIdIn(route) {
+  const match = /^\/card\/([^/]+)$/.exec(route);
+  return match === null ? null : match[1];
+}
+
+function idsIn(list) {
+  return Array.isArray(list)
+    ? list.map((entry) => entry?.id).filter((id) => typeof id === 'string' && id !== '')
     : [];
-  return [...STATIC_ROUTES, ...ids.map((id) => `/crawlers/${id}`)];
+}
+
+/**
+ * Every route to prerender: the static ones, then one page per crawler, then
+ * (015) one card per cast member. `cast` is optional so a caller with no cast
+ * file gets exactly the routes it got before.
+ */
+export function routesFor(crawlers, cast) {
+  return [
+    ...STATIC_ROUTES,
+    ...idsIn(crawlers?.crawlers).map((id) => `/crawlers/${id}`),
+    ...idsIn(cast?.cast).map((id) => `/card/${id}`),
+  ];
 }
 
 /** The layout chunk every marketing route mounts under. */
@@ -47,10 +64,17 @@ export const PAGE_MODULES = {
   '/community': 'src/site/pages/CommunityPage.tsx',
 };
 const CRAWLER_PAGE_MODULE = 'src/site/pages/CrawlerPage.tsx';
+const CARD_PAGE_MODULE = 'src/site/pages/CardPage.tsx';
 
 /** The source modules one route is made of: the layout, then its page. */
 export function modulesFor(route) {
-  const page = PAGE_MODULES[route] ?? (crawlerIdIn(route) === null ? null : CRAWLER_PAGE_MODULE);
+  const page =
+    PAGE_MODULES[route] ??
+    (crawlerIdIn(route) !== null
+      ? CRAWLER_PAGE_MODULE
+      : cardIdIn(route) !== null
+        ? CARD_PAGE_MODULE
+        : null);
   return page === null ? [] : [LAYOUT_MODULE, page];
 }
 
@@ -184,7 +208,7 @@ async function main() {
   const manifest = await readJson(resolve(dist, '.vite/manifest.json'), null);
   if (manifest === null) console.warn('prerender: no Vite manifest; page stylesheets are not linked.');
 
-  const routes = routesFor(crawlers);
+  const routes = routesFor(crawlers, cast);
   for (const route of routes) {
     /*
      * 012: a crawler page carries its own dossier and nobody else's, so the

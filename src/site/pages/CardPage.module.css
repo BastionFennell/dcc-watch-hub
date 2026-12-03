@@ -1,0 +1,172 @@
+/*
+ * `/card/:id` (015). A card is a card: one 420 px column, centred, at every
+ * width. At 375 px it is the screen; on a desktop it is still something you
+ * could hold. The shell's own 32 px gap is kept between the card and the footer.
+ */
+.page {
+  align-items: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+  padding: var(--space-7);
+  background: var(--panel);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+}
+
+/* ------------------------------------------------------------------- who */
+
+.who {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-6);
+}
+
+.photo {
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  /* What shows while the photo loads, or if it never does. */
+  background: var(--brand-deep);
+}
+
+.whoText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--text-display);
+  font-weight: 900;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  color: var(--text);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.show {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* -------------------------------------------------------------- the code */
+
+/*
+ * The one light surface on the site, on purpose: a scanner wants dark squares
+ * on white, and the image's own four-module border is part of the code. The
+ * white panel is that border continued, so the corners can be rounded without
+ * clipping anything a camera needs.
+ */
+.qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  background: #fff;
+  border-radius: var(--radius-lg);
+}
+
+.qrImage {
+  display: block;
+  width: min(100%, 240px);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.qrCaption {
+  color: #131320;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------------- the show */
+
+.pitch {
+  color: var(--ink-body);
+  font-size: var(--text-md);
+  line-height: 1.55;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.label {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* The address is the button: readable off the screen, tappable on it. */
+.email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--action, var(--brand-line));
+  border-radius: var(--radius-md);
+  background: var(--action, var(--brand-2));
+  color: var(--action-ink, var(--brand-fg-2));
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.email:hover {
+  filter: brightness(1.08);
+  color: var(--action-ink, var(--brand-fg-2));
+}
+
+.email:focus-visible {
+  outline: 2px solid var(--brand-fg-2);
+  outline-offset: 2px;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--hairline);
+}
+
+.moreLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--brand-fg);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.moreLink:hover {
+  color: var(--brand-fg-2);
+}

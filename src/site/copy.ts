@@ -229,4 +229,21 @@ export const siteCopy = {
   castPlays: (characterName: string) => `Plays ${characterName}`,
   /** Names one card's link list, so five lists on one page are told apart. */
   castLinksLabel: (name: string) => `${name}'s links`,
+
+  /* --------------------------------------------- the cast cards (015) */
+  /*
+   * `/card/:id`: one person's virtual business card, shown on their own phone
+   * and scanned onto someone else's. Plain voice, and very little of it - the
+   * name, the role, the pitch and the links are all data.
+   */
+  /** Under the code: what pointing a camera at it does. */
+  cardScan: 'Scan to open this card',
+  cardQrAlt: (name: string) => `QR code for ${name}'s Dungeon Crawl Cast card`,
+  /** The label over the show's address; the address itself is the link text. */
+  cardContactLabel: 'Contact the show',
+  cardFollowLabel: 'Follow the show',
+  cardMeetTheCast: 'Meet the cast',
+  cardAboutTheShow: 'About the show',
+  cardDescription: (name: string, role: string) =>
+    role === '' ? `${name} on Dungeon Crawl Cast.` : `${name} - ${role} on Dungeon Crawl Cast.`,
 } as const;

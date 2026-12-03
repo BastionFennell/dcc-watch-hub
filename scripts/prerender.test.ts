@@ -10,6 +10,7 @@ import {
   PAGE_MODULES,
   assetPrefix,
   assetsFor,
+  cardIdIn,
   modulesFor,
   STATIC_ROUTES,
   crawlerIdIn,
@@ -55,6 +56,27 @@ describe('routesFor', () => {
       '/crawlers/stuntman',
       '/crawlers/harry',
     ]);
+  });
+
+  /* 015: one card per cast member, after the crawlers. */
+  it('adds a card route per cast member when it is given the cast', () => {
+    expect(routesFor(makeCrawlers(), makeCast())).toEqual([
+      ...STATIC_ROUTES,
+      '/crawlers/stuntman',
+      '/crawlers/harry',
+      '/card/danny',
+      '/card/marcus',
+      '/card/voice',
+    ]);
+    expect(routesFor(makeCrawlers(), { cast: [{ name: 'no id' }] })).toEqual(
+      routesFor(makeCrawlers()),
+    );
+    expect(modulesFor('/card/danny')).toEqual([
+      'src/site/SiteLayout.tsx',
+      'src/site/pages/CardPage.tsx',
+    ]);
+    expect(cardIdIn('/card/danny')).toBe('danny');
+    expect(cardIdIn('/cast')).toBeNull();
   });
 
   it('survives a missing or empty roster', () => {

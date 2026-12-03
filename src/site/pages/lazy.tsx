@@ -53,6 +53,8 @@ export const WatchPage = sitePage(() => import('./WatchPage'));
 export const CrawlersPage = sitePage(() => import('./CrawlersPage'));
 export const CrawlerPage = sitePage(() => import('./CrawlerPage'));
 export const CastPage = sitePage(() => import('./CastPage'));
+/** 015: one virtual business card per cast member, at `/card/:id`. */
+export const CardPage = sitePage(() => import('./CardPage'));
 export const CommunityPage = sitePage(() => import('./CommunityPage'));
 /** Never prerendered, so never preloaded: only a headless browser opens it. */
 export const OgRoutes = sitePage(() => import('./og/OgRoutes'));
