@@ -34,7 +34,9 @@ const ajv = new Ajv({ strict: false, allErrors: true });
 addFormats(ajv);
 const validateEpisode = ajv.compile(readJson(episodeSchemaPath) as object);
 
-const show = readJson(resolve(dataDir, 'show.json')) as Show;
+// 015: the sample show - three released episodes - is a fixture; the live
+// show.json is pre-launch and an episode with no video is not a round trip.
+const show = readJson(resolve(root, 'src/test/sample-show.json')) as Show;
 
 const META: DraftMeta = {
   id: 1,

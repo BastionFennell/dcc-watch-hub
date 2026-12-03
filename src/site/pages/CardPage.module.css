@@ -1,0 +1,79 @@
+/*
+ * `/card/:id` (015): the card held up on a phone. The screen is the frame - one
+ * object, centred both ways on the site's own backdrop, with nothing above or
+ * below it - so a screenshot of it is the card and nothing else.
+ */
+.screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* The small viewport: what is left when the browser's bars are showing. */
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--space-6) var(--space-7);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 6px);
+  max-width: 420px;
+  min-width: 0;
+  /* Room for the offset shadow, so it never touches the screen edge. */
+  margin-right: 6px;
+  background: var(--panel);
+  border: 1px solid var(--brand-line);
+  border-radius: var(--radius-lg);
+  box-shadow: 6px 6px 0 var(--action, transparent);
+  overflow: hidden;
+}
+
+.code {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* A taller screen gives the code more air; a short one keeps it all in view. */
+  gap: clamp(var(--space-6), 2.4svh, var(--space-8));
+  padding: clamp(var(--space-7), 4.4svh, 44px) var(--space-7) clamp(var(--space-6), 3svh, 32px);
+  min-width: 0;
+}
+
+/*
+ * The one light surface on the site, on purpose: a scanner wants dark squares
+ * on white. The image carries its own four-module quiet zone, so the tile adds
+ * no padding - and its hard violet shadow is outside the code, where a camera
+ * does not care about it.
+ */
+.qr {
+  /* 296 px is eight whole pixels per module for a member URL's 37-module code. */
+  width: min(100%, 296px);
+  margin-right: 5px;
+  background: #fff;
+  border-radius: var(--radius-md);
+  box-shadow: var(--action-shadow, 4px 4px 0 var(--brand-2));
+}
+
+.qrImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+}
+
+/* The address the code carries, for a camera that will not cooperate. */
+.url {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.url:hover {
+  color: var(--brand-fg-2);
+}

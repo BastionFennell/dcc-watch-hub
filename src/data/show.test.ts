@@ -1,12 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import {
-  episodesByFloor,
-  findEpisode,
-  orderedEpisodeIds,
-  orderedEpisodes,
-  prevNext,
-  seasonOf,
-} from './show';
+import { episodesByFloor, findEpisode, orderedEpisodeIds, orderedEpisodes, prevNext, seasonOf, hasVideo } from './show';
 import { makeShow } from '../test/fixtures';
 
 describe('ordering', () => {
@@ -62,5 +55,13 @@ describe('episodesByFloor', () => {
     expect(groups.at(-1)?.episodes.map((e) => e.id)).toEqual([4]);
     expect(orderedEpisodeIds(show)).toEqual([1, 2, 3, 4]);
     warn.mockRestore();
+  });
+});
+
+describe('hasVideo (015)', () => {
+  it('is true for an episode with a video id and false for an empty one', () => {
+    const [first] = makeShow().episodes;
+    expect(hasVideo(first)).toBe(true);
+    expect(hasVideo({ ...first, youtubeId: '' })).toBe(false);
   });
 });

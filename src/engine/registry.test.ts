@@ -412,7 +412,11 @@ describe('scopeRegistry over public/data', () => {
   const readJson = (name: string): unknown =>
     JSON.parse(readFileSync(resolve(root, 'public/data', name), 'utf8')) as unknown;
 
-  const sampleShow = normalizeShow(readJson('show.json'));
+  // 015: the three sample episodes moved to a fixture when the live show.json
+  // went pre-launch; the episode files they time are still in public/data.
+  const sampleShow = normalizeShow(
+    JSON.parse(readFileSync(resolve(root, 'src/test/sample-show.json'), 'utf8')) as unknown,
+  );
   const sampleRegistry = normalizeRegistry(readJson('npcs.json'));
   const sampleEpisodes = new Map<number, EpisodeData | null>(
     orderedEpisodeIds(sampleShow).map((id) => [id, normalizeEpisode(readJson(`ep${id}.json`))]),
@@ -556,7 +560,9 @@ describe('registrySections over public/data', () => {
   const root = resolve(__dirname, '../..');
   const readJson = (name: string): unknown =>
     JSON.parse(readFileSync(resolve(root, 'public/data', name), 'utf8')) as unknown;
-  const publishedShow = normalizeShow(readJson('show.json'));
+  const publishedShow = normalizeShow(
+    JSON.parse(readFileSync(resolve(root, 'src/test/sample-show.json'), 'utf8')) as unknown,
+  );
   const published = registryIndex(
     publishedShow,
     normalizeRegistry(readJson('npcs.json')),

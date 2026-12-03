@@ -1,7 +1,5 @@
 {
   "todo": [
-    "Lulu's bio and links.",
-    "Bastion's bio and links.",
     "Sarah's preferred link (Instagram is a stand-in)."
   ],
   "cast": [
@@ -10,12 +8,24 @@
       "name": "Lulu",
       "pronouns": "she/her",
       "crawlerId": "mimi",
-      "bio": [],
+      "bio": [
+        "Luiza Bargo is a Brazilian writer and graphic designer based in Texas. She got into Dungeons & Dragons during the pandemic, and that interest has broadened into other TTRPGs in the years since. DCC is her first foray into the Actual Play sphere.",
+        "When she isn’t playing, her free time is spent on a variety of creative hobbies, volunteering opportunities, and being smothered by her three cats (who may occasionally show up on stream)."
+      ],
       "photo": {
         "card": "/img/cast/lulu.webp",
         "credit": "/img/cast/lulu-sm.webp"
       },
-      "links": []
+      "links": [
+        {
+          "kind": "instagram",
+          "url": "https://instagram.com/luizabargo"
+        },
+        {
+          "kind": "substack",
+          "url": "https://luizabargo.substack.com/"
+        }
+      ]
     },
     {
       "id": "madio",
@@ -80,7 +90,9 @@
       "name": "Bastion",
       "pronouns": "he/him",
       "role": "The System AI",
-      "bio": [],
+      "bio": [
+        "Bastion (he/him) is an Austin-based storyteller raised on World of Darkness and Tucker's Kobolds. He has 20 years of storytelling, ten years of content creation, and four years of running actual plays behind him. On Dungeon Crawl Cast he's the System AI, so everything that happens to the crawlers is technically his fault. He's also a founder with Streaming Rainbow. He started with Werewolf, lost his heart to Mage, and is still looking for a table that will play it. He loves horror and hard feelings handled with care. Off camera he manages software engineers, dances West Coast Swing, and disappears into the Mojave once a year for Neotropolis, a cyberpunk larp. Want to build something weird together? Get in touch!"
+      ],
       "photo": {
         "card": "/img/cast/bastion.webp",
         "credit": "/img/cast/bastion-sm.webp"

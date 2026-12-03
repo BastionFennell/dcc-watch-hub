@@ -104,4 +104,27 @@ describe('HomePage', () => {
       '/og/site.png',
     );
   });
+
+  /* 015: before launch there is no video to embed and no latest episode. */
+  it('has no hero video and no latest-episode section before anything is released', () => {
+    const show = { ...makeShow(), trailerYoutubeId: undefined };
+    for (const episode of show.episodes) episode.youtubeId = '';
+    renderSite(<HomePage />, { show, now: gate });
+    expect(screen.queryByTestId('trailer')).toBeNull();
+    expect(screen.queryByRole('heading', { name: siteCopy.latestEpisodeTitle })).toBeNull();
+    // The hero still has somewhere to send a stranger: the channel.
+    expect(screen.getByRole('link', { name: siteCopy.watchOnYouTube })).toHaveAttribute(
+      'href',
+      show.links.youtube,
+    );
+    expect(document.querySelector('a[href^="/ep/"]')).toBeNull();
+  });
+
+  it('shows the trailer but still no latest episode when only a trailer exists', () => {
+    const show = { ...makeShow(), trailerYoutubeId: 'TRAILERID00' };
+    for (const episode of show.episodes) episode.youtubeId = '';
+    renderSite(<HomePage />, { show, now: gate });
+    expect(screen.getByTestId('trailer')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: siteCopy.latestEpisodeTitle })).toBeNull();
+  });
 });

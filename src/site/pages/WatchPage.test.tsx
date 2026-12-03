@@ -126,4 +126,28 @@ describe('WatchPage', () => {
       '/watch',
     );
   });
+
+  /* 015 FR-1512, FR-1515: the pre-launch archive. */
+  it('lists upcoming episodes without a latest marker, a jump or structured data', () => {
+    const show = makeShow();
+    for (const episode of show.episodes) episode.youtubeId = '';
+    const { container } = renderSite(<WatchPage />, { show, path: '/watch', now: gate });
+    expect(screen.getAllByText(siteCopy.comingSoonChip)).toHaveLength(3);
+    expect(screen.queryByText(siteCopy.latestChip)).toBeNull();
+    expect(screen.queryByRole('button', { name: siteCopy.jumpToLatest })).toBeNull();
+    expect(container.querySelector('script[type="application/ld+json"]')).toBeNull();
+    expect(document.querySelector('a[href^="/ep/"]')).toBeNull();
+  });
+
+  it('marks the newest released episode as latest when a later one is upcoming', () => {
+    const show = makeShow();
+    show.episodes[2].youtubeId = '';
+    const { container } = renderSite(<WatchPage />, { show, path: '/watch', now: gate });
+    const row = screen.getByTestId('episode-row-2');
+    expect(within(row).getByText(siteCopy.latestChip)).toBeInTheDocument();
+    const ld = JSON.parse(
+      container.querySelector('script[type="application/ld+json"]')?.innerHTML ?? '{}',
+    );
+    expect(ld.itemListElement).toHaveLength(2);
+  });
 });

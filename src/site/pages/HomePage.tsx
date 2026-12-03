@@ -10,7 +10,7 @@
 import { Link } from 'react-router';
 import { useShow } from '../../data/ShowContext';
 import { useCrawlers } from '../../data/CrawlersContext';
-import { ctaFor, firstEpisode, newestEpisode } from '../gate';
+import { ctaFor, firstEpisode, newestAiredEpisode } from '../gate';
 import { useNow } from '../useNow';
 import { Seo } from '../seo';
 import { siteCopy } from '../copy';
@@ -34,7 +34,8 @@ export function HomePage() {
   // A minute is enough for a countdown chip that never shows seconds.
   const now = useNow(60_000, Date.parse(status?.generatedAt ?? '') || Date.now());
 
-  const newest = show === null ? null : newestEpisode(show);
+  // 015: the newest episode someone can watch; `null` before launch.
+  const newest = show === null ? null : newestAiredEpisode(show);
   // The hero sends a stranger to the opener, not the newest episode (author, 2026-09-25).
   const opener = show === null ? null : firstEpisode(show);
   const trailerId = show?.trailerYoutubeId;

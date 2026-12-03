@@ -19,6 +19,7 @@ import { copy } from '../copy';
 
 export type HubHeadProps =
   | { kind: 'episode'; episode: EpisodeMeta }
+  | { kind: 'upcoming'; episode: EpisodeMeta }
   | { kind: 'codex' }
   | { kind: 'notFound'; path: string };
 
@@ -38,6 +39,20 @@ export function HubHead(props: HubHeadProps) {
         /* The page is a video with an overlay, not a video page on YouTube. */
         ogType="video.other"
         jsonLd={episodeJsonLd(episode)}
+      />
+    );
+  }
+
+  if (props.kind === 'upcoming') {
+    const { episode } = props;
+    return (
+      <Seo
+        title={copy.hubPageTitle(episode.title)}
+        description={copy.upcomingBody(episode.title)}
+        canonicalPath={`/ep/${episode.id}`}
+        /* A placeholder for a page that does not exist yet (015): not a video,
+           and not something a search engine should keep. */
+        noindex
       />
     );
   }

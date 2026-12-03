@@ -10,6 +10,9 @@ import {
   PAGE_MODULES,
   assetPrefix,
   assetsFor,
+  cardIdIn,
+  castMemberIdIn,
+  indexableRoutes,
   modulesFor,
   STATIC_ROUTES,
   crawlerIdIn,
@@ -55,6 +58,44 @@ describe('routesFor', () => {
       '/crawlers/stuntman',
       '/crawlers/harry',
     ]);
+  });
+
+  /* 015: one page and one card per cast member, after the crawlers. */
+  it('adds a page and a card route per cast member when it is given the cast', () => {
+    expect(routesFor(makeCrawlers(), makeCast())).toEqual([
+      ...STATIC_ROUTES,
+      '/crawlers/stuntman',
+      '/crawlers/harry',
+      '/cast/danny',
+      '/cast/marcus',
+      '/cast/voice',
+      '/card/danny',
+      '/card/marcus',
+      '/card/voice',
+    ]);
+    expect(routesFor(makeCrawlers(), { cast: [{ name: 'no id' }] })).toEqual(
+      routesFor(makeCrawlers()),
+    );
+    expect(modulesFor('/cast/danny')).toEqual([
+      'src/site/SiteLayout.tsx',
+      'src/site/pages/CastMemberPage.tsx',
+    ]);
+    expect(modulesFor('/card/danny')).toEqual([
+      'src/site/SiteLayout.tsx',
+      'src/site/pages/CardPage.tsx',
+    ]);
+    // `/cast` itself is the static cast page, not a member.
+    expect(castMemberIdIn('/cast/danny')).toBe('danny');
+    expect(castMemberIdIn('/cast')).toBeNull();
+    expect(cardIdIn('/card/danny')).toBe('danny');
+    expect(cardIdIn('/cast/danny')).toBeNull();
+  });
+
+  it('keeps the cards out of what a search engine is pointed at', () => {
+    const listed = indexableRoutes(routesFor(makeCrawlers(), makeCast()));
+    expect(listed).toContain('/cast/danny');
+    expect(listed.some((route) => route.startsWith('/card/'))).toBe(false);
+    expect(listed).toHaveLength(STATIC_ROUTES.length + 2 + 3);
   });
 
   it('survives a missing or empty roster', () => {

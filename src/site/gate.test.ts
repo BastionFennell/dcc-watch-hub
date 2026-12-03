@@ -3,7 +3,14 @@
  * "Newest-episode CTA correctly flips YouTube -> hub at `hubLiveAt`").
  */
 import { describe, expect, it } from 'vitest';
-import { countdown, ctaFor, hubLive, msUntilHubLive, newestEpisode } from './gate';
+import {
+  countdown,
+  ctaFor,
+  hubLive,
+  msUntilHubLive,
+  newestAiredEpisode,
+  newestEpisode,
+} from './gate';
 import { siteCopy } from './copy';
 import { makeShow } from '../test/fixtures';
 import type { EpisodeMeta, ShowLinks } from '../data/types';
@@ -129,5 +136,49 @@ describe('newestEpisode', () => {
 
   it('answers null for a show with no episodes at all', () => {
     expect(newestEpisode({ ...makeShow(), episodes: [], seasons: [] })).toBeNull();
+  });
+});
+
+/* 015: an episode with no video is upcoming, whatever its dates say. */
+describe('an upcoming episode (015)', () => {
+  const upcoming = episode({ youtubeId: '' });
+
+  it('is never live: not after its gate, and not with no gate at all', () => {
+    expect(hubLive(upcoming, gate + 1)).toBe(false);
+    expect(hubLive(episode({ youtubeId: '', hubLiveAt: undefined }), gate)).toBe(false);
+  });
+
+  it('has no countdown to give', () => {
+    expect(msUntilHubLive(upcoming, gate + 1)).toBe(Number.POSITIVE_INFINITY);
+    expect(msUntilHubLive(episode({ youtubeId: '', hubLiveAt: undefined }), gate)).toBe(
+      Number.POSITIVE_INFINITY,
+    );
+    // A dated one still counts down to its date.
+    expect(msUntilHubLive(upcoming, gate - 1000)).toBe(1000);
+  });
+
+  it('sends its button to the channel, never into the hub', () => {
+    expect(ctaFor(upcoming, gate + 1, links)).toEqual({
+      kind: 'youtube',
+      href: links.youtube,
+      label: siteCopy.watchOnYouTube,
+    });
+  });
+});
+
+describe('newestAiredEpisode (015)', () => {
+  it('is the newest episode with a video', () => {
+    const show = makeShow();
+    expect(newestAiredEpisode(show)?.id).toBe(3);
+    show.episodes[2].youtubeId = '';
+    expect(newestAiredEpisode(show)?.id).toBe(2);
+  });
+
+  it('is null before launch', () => {
+    const show = makeShow();
+    for (const each of show.episodes) each.youtubeId = '';
+    expect(newestAiredEpisode(show)).toBeNull();
+    // `newestEpisode` still names the newest listed one.
+    expect(newestEpisode(show)?.id).toBe(3);
   });
 });

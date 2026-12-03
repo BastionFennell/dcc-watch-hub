@@ -10,7 +10,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { routesFor } from './prerender.mjs';
+import { indexableRoutes, routesFor } from './prerender.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -68,8 +68,15 @@ async function main() {
   } catch {
     console.warn('sitemap: no crawlers.json; listing the static routes only');
   }
+  // 015: each cast member's page is listed; their card is not (`indexableRoutes`).
+  let cast = { cast: [] };
+  try {
+    cast = JSON.parse(await readFile(resolve(root, 'public/data/cast.json'), 'utf8'));
+  } catch {
+    /* listed without them */
+  }
   const base = canonicalBase();
-  const routes = routesFor(crawlers);
+  const routes = indexableRoutes(routesFor(crawlers, cast));
   await writeFile(resolve(dist, 'sitemap.xml'), buildSitemap(routes, base));
   await writeFile(resolve(dist, 'robots.txt'), buildRobots(base));
   console.log(`sitemap: ${routes.length} route(s) under ${base}`);

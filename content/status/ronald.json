@@ -20,16 +20,6 @@
       "chips": [],
       "level": 2,
       "condition": "alive"
-    },
-    {
-      "episode": 3,
-      "kind": "update",
-      "onCamera": true,
-      "title": "Ronald sticks a three-story landing",
-      "body": "The stairwell offers a handrail and he declines it. He lands it, mostly, and the standings move five hundred places in his favor before the Warden notices any of them.",
-      "chips": ["THREE-STORY LANDING", "RANK 520"],
-      "level": 3,
-      "condition": "alive"
     }
   ]
 }

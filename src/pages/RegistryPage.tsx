@@ -4,7 +4,7 @@ import type { EntityKind } from '../data/types';
 import { useShow } from '../data/ShowContext';
 import { useRegistry } from '../data/RegistryContext';
 import { useRegistryIndex } from '../data/RegistryIndexContext';
-import { orderedEpisodes } from '../data/show';
+import { hasVideo, orderedEpisodes } from '../data/show';
 import type { RegistryScope } from '../engine/registry';
 import {
   matchesRegistryQuery,
@@ -175,7 +175,8 @@ export function RegistryPage() {
       (kinds.size === 0 || kinds.has(entry.entity.kind)) && matchesRegistryQuery(entry, query),
   );
 
-  const metas = orderedEpisodes(show);
+  // 015: the Codex files what has aired; an upcoming episode is not a scope.
+  const metas = orderedEpisodes(show).filter(hasVideo);
   const episodeTitles = new Map(metas.map((meta) => [meta.id, meta.title]));
   // Sections follow broadcast order and only exist where something lands in
   // them: an episode that debuts nobody has no section at all.
@@ -215,7 +216,7 @@ export function RegistryPage() {
 
       {sections.length === 0 ? (
         <p className={styles.empty} data-testid="registry-empty">
-          {copy.registryNoMatch}
+          {metas.length === 0 ? copy.registryNotOpen : copy.registryNoMatch}
         </p>
       ) : (
         <div className={styles.sections}>

@@ -80,6 +80,13 @@ export const copy = {
     'It may have moved, or it may never have been cleared for transmission.',
   /** The 404's second way out, beside the archive link. */
   notFoundHome: 'Back to the front page',
+  /*
+   * An episode the show has named but not released (015). The feed has nothing
+   * to sit beside yet, so `/ep/:id` is this one notice and no player.
+   */
+  upcomingTitle: 'This broadcast has not aired.',
+  upcomingBody: (title: string) =>
+    `The System opens the Augmented Viewer for ${title} when the episode is released.`,
 
   /** Feed sentence templates. The System narrates; it does not label. */
   feedText: {
@@ -506,6 +513,8 @@ export const copy = {
     'Every entity the System has filed across the broadcast archive, newest episode first.',
   registrySearch: 'Search the Codex',
   registryNoMatch: 'The Codex has no such entity.',
+  /** No episode has aired yet (015): there is nothing to have filed. */
+  registryNotOpen: 'The Codex opens when the first episode airs.',
   registryMissing: (n: number) =>
     `${n} recap episode${n === 1 ? '' : 's'} could not be indexed.`,
   /**

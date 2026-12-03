@@ -35,6 +35,8 @@ export const siteCopy = {
   browseEveryEpisode: 'Browse every episode',
   /** Shown on an episode whose feed has not opened yet (011 §3.2). */
   countdownChip: (left: string) => `Augmented Viewer unlocks in ${left}`,
+  /** An episode the show has named but not released (015): the row's only action. */
+  comingSoonChip: 'Coming soon',
 
   // --- home sections
   latestEpisodeTitle: 'Latest episode',
@@ -193,6 +195,8 @@ export const siteCopy = {
     /** Named link hubs a cast member may use (014). */
     linktree: 'Linktree',
     beacons: 'Beacons',
+    /** A member's newsletter (015). */
+    substack: 'Substack',
     /** Any other link hub or personal site (014): one pill, whatever is behind it. */
     links: 'Links',
   } as const,
@@ -227,4 +231,24 @@ export const siteCopy = {
   castPlays: (characterName: string) => `Plays ${characterName}`,
   /** Names one card's link list, so five lists on one page are told apart. */
   castLinksLabel: (name: string) => `${name}'s links`,
+
+  /* --------------------------------------------- the cast cards (015) */
+  /*
+   * `/card/:id`: one person's virtual business card, shown on their own phone
+   * and scanned onto someone else's. Plain voice, and very little of it - the
+   * name, the role, the pitch and the links are all data.
+   */
+  /** The code has no caption (author, 2026-12-03); this names it for a screen reader. */
+  cardQrAlt: (name: string) => `QR code for ${name}'s Dungeon Crawl Cast page`,
+  /** The card's head: it is a tool for the cast, so it says what it is. */
+  cardTitle: (name: string) => `${name}'s card`,
+  /** On a member's page: the way to the card they hold up. */
+  cardShowLink: 'Show as a card',
+  /** The label over the show's address; the address itself is the link text. */
+  cardContactLabel: 'Contact the show',
+  cardFollowLabel: 'Follow the show',
+  cardMeetTheCast: 'Meet the cast',
+  cardAboutTheShow: 'About the show',
+  cardDescription: (name: string, role: string) =>
+    role === '' ? `${name} on Dungeon Crawl Cast.` : `${name} - ${role} on Dungeon Crawl Cast.`,
 } as const;

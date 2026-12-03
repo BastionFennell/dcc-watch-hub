@@ -9,6 +9,7 @@
  * Framework-free on purpose - the React half lives in `useNow.ts`.
  */
 import type { EpisodeMeta, Show, ShowLinks } from '../data/types';
+import { hasVideo } from '../data/show';
 import { siteCopy } from './copy';
 
 /** What the button does, and therefore where it points. */
@@ -22,17 +23,26 @@ export interface Cta {
  * Is the System feed open for this episode? An episode with no `hubLiveAt` is
  * live now, which is what keeps every pre-011 show.json working. An unparseable
  * date is treated the same way: the gate never hides an episode by accident.
+ *
+ * An episode with no video is never live (015): there is nothing for the feed
+ * to sit beside, so it is upcoming whatever its dates say.
  */
 export function hubLive(episode: EpisodeMeta, now: number = Date.now()): boolean {
+  if (!hasVideo(episode)) return false;
   if (episode.hubLiveAt === undefined || episode.hubLiveAt === '') return true;
   const at = Date.parse(episode.hubLiveAt);
   return Number.isNaN(at) ? true : at <= now;
 }
 
-/** How long until the feed opens, in ms. `0` once it has. */
+/**
+ * How long until the feed opens, in ms. `0` once it has, and `Infinity` for an
+ * episode that is waiting on a video rather than on a date (015) - there is no
+ * honest number to count down to.
+ */
 export function msUntilHubLive(episode: EpisodeMeta, now: number = Date.now()): number {
   if (hubLive(episode, now)) return 0;
-  return Date.parse(episode.hubLiveAt as string) - now;
+  const at = Date.parse(episode.hubLiveAt ?? '');
+  return Number.isNaN(at) || at <= now ? Number.POSITIVE_INFINITY : at - now;
 }
 
 /**
@@ -91,6 +101,15 @@ export function newestEpisode(show: Show): EpisodeMeta | null {
     if (newest === null || episode.id > newest.id) newest = episode;
   }
   return newest;
+}
+
+/**
+ * The newest episode a viewer can actually watch (015): `newestEpisode`, but
+ * only among the ones with a video. `null` before launch.
+ */
+export function newestAiredEpisode(show: Show): EpisodeMeta | null {
+  const aired = { ...show, episodes: show.episodes.filter(hasVideo) };
+  return newestEpisode(aired);
 }
 
 /** The opener: the lowest-numbered episode. The one spoiler-free entry point for a stranger. */

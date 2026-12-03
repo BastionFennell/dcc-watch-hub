@@ -405,3 +405,19 @@ describe('the front door measure', () => {
     expect(read('../../styles/tokens.css')).toMatch(/--site-measure:\s*992px/);
   });
 });
+
+/* 015 FR-1515: "Start at Episode 1" is a promise the page keeps. */
+describe('CrawlerPage before launch (015)', () => {
+  it('has no start button until Episode 1 has a video', () => {
+    const show = makeShow();
+    for (const episode of show.episodes) episode.youtubeId = '';
+    renderSite(<CrawlerPage />, { show, path: '/crawlers/harry', routePath: '/crawlers/:id' });
+    expect(screen.queryByRole('link', { name: siteCopy.startAtEpisodeOne })).toBeNull();
+  });
+
+  it('has it once Episode 1 is out', () => {
+    renderSite(<CrawlerPage />, { path: '/crawlers/harry', routePath: '/crawlers/:id' });
+    expect(screen.getByRole('link', { name: siteCopy.startAtEpisodeOne })).toBeInTheDocument();
+  });
+});
+

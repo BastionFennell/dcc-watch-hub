@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  CardPage,
+  CastMemberPage,
   CastPage,
   CommunityPage,
   CrawlerPage,
@@ -22,6 +24,8 @@ describe('preloadRoute', () => {
     ['/crawlers', CrawlersPage],
     ['/crawlers/ronald', CrawlerPage],
     ['/cast', CastPage],
+    ['/cast/bastion', CastMemberPage],
+    ['/card/bastion', CardPage],
     ['/community', CommunityPage],
   ];
 

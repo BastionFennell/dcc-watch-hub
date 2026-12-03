@@ -22,6 +22,19 @@
   background: var(--panel-deep);
 }
 
+/* An upcoming episode's frame (015): the mark, centred and quiet, where the
+   still will go. Same box as the still, so the row does not jump on release. */
+.thumbEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-hairline);
+}
+
+.thumbEmpty > img {
+  opacity: 0.55;
+}
+
 .body {
   display: flex;
   flex-direction: column;

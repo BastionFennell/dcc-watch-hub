@@ -1,4 +1,6 @@
 import {
+  CardPage,
+  CastMemberPage,
   CastPage,
   CommunityPage,
   CrawlerPage,
@@ -38,7 +40,11 @@ export function preloadRoute(route: string): Promise<void> {
               ? CommunityPage
               : /^\/crawlers\/[^/]+$/.test(route)
                 ? CrawlerPage
-                : null;
+                : /^\/cast\/[^/]+$/.test(route)
+                  ? CastMemberPage
+                  : /^\/card\/[^/]+$/.test(route)
+                    ? CardPage
+                    : null;
   if (page === null) return Promise.resolve();
   return Promise.all([SiteLayout.preload(), page.preload()]).then(() => undefined);
 }

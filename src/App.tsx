@@ -17,6 +17,8 @@ import { NotFoundPage } from './pages/NotFoundPage';
  * prerenderer can still render them synchronously.
  */
 import {
+  CardPage,
+  CastMemberPage,
   CastPage,
   CommunityPage,
   CrawlerPage,
@@ -44,6 +46,11 @@ const StudioEpisodePage = lazy(() => import('./studio/pages/StudioEpisodePage'))
 function AppShell({ embedded }: AppProps) {
   const { show, error, reload } = useShow();
   const match = useMatch('/ep/:id');
+  /*
+   * 015: the card a cast member holds up is one screen with nothing around it,
+   * so a screenshot of it is the card. It is the only route with no header.
+   */
+  const bare = useMatch('/card/:id') !== null;
   const rawId = match?.params.id;
   // Same rule as EpisodePage: digits only, so header and page agree on what is an episode.
   const current =
@@ -54,7 +61,7 @@ function AppShell({ embedded }: AppProps) {
       <a className={styles.skip} href="#main">
         {copy.skipToContent}
       </a>
-      <SiteHeader show={show} current={current} />
+      {bare ? null : <SiteHeader show={show} current={current} />}
       <main id="main" className={styles.main}>
         {error ? (
           <section className={styles.failure}>
@@ -89,6 +96,9 @@ function AppShell({ embedded }: AppProps) {
               <Route path="/crawlers" element={<CrawlersPage />} />
               <Route path="/crawlers/:id" element={<CrawlerPage />} />
               <Route path="/cast" element={<CastPage />} />
+              {/* 015: a page per cast member, and the card whose code opens it. */}
+              <Route path="/cast/:id" element={<CastMemberPage />} />
+              <Route path="/card/:id" element={<CardPage />} />
               <Route path="/community" element={<CommunityPage />} />
               {/*
                 `/_og/*`: the share-image frames `scripts/og.mjs` screenshots

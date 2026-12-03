@@ -79,7 +79,14 @@ describe('CastPage', () => {
   });
 
   it('gives a member with no bio and no links nothing in their place', () => {
-    renderCast();
+    // 015: all five have written theirs now, so the empty state is proved on the
+    // real file with two of them blanked - the shape a new member arrives in.
+    const blanked: CastFile = {
+      cast: realCast.cast.map((each) =>
+        each.id === 'lulu' || each.id === 'bastion' ? { ...each, bio: [], links: [] } : each,
+      ),
+    };
+    renderSite(<CastPage />, { path: '/cast', crawlers: realCrawlers, cast: blanked });
     for (const id of ['lulu', 'bastion']) {
       const element = card(id);
       expect(element.querySelector('ul')).toBeNull();
@@ -97,6 +104,7 @@ describe('CastPage', () => {
     const plays = within(card('madio')).getByRole('link', { name: 'Plays Ronald Hudson' });
     expect(plays).toHaveAttribute('href', '/crawlers/ronald');
     expect(within(card('bastion')).getByText('The System AI').closest('a')).toBeNull();
+    // He lists no links of his own: the way to reach him is the show's address.
     expect(within(card('bastion')).queryAllByRole('link')).toHaveLength(0);
   });
 
@@ -106,6 +114,7 @@ describe('CastPage', () => {
       ['madio', siteCopy.platform.beacons, 'https://beacons.ai/madiotu'],
       ['danny', siteCopy.platform.linktree, 'https://linktr.ee/dannyrmendoza'],
       ['sarah', siteCopy.platform.instagram, 'https://www.instagram.com/sarahthegeeky'],
+      ['lulu', siteCopy.platform.substack, 'https://luizabargo.substack.com/'],
     ];
     for (const [id, label, href] of expected) {
       const list = within(card(id)).getByRole('list', {

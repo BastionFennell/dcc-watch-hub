@@ -3,7 +3,7 @@ import { useParams, useSearchParams } from 'react-router';
 import { useShow } from '../data/ShowContext';
 import { useRegistry } from '../data/RegistryContext';
 import { fetchEpisode } from '../data/load';
-import { findEpisode, prevNext } from '../data/show';
+import { findEpisode, hasVideo, prevNext } from '../data/show';
 import type { EpisodeData } from '../data/types';
 import { reduceTo } from '../engine/reducer';
 import {
@@ -53,6 +53,7 @@ import { ResumeCard } from '../components/ResumeCard/ResumeCard';
 import { ShareButton } from '../components/ShareButton/ShareButton';
 import { ShareNotice } from '../components/ShareNotice/ShareNotice';
 import { SystemNotice } from '../components/SystemNotice/SystemNotice';
+import { EpisodeUpcoming } from './EpisodeUpcoming';
 import { NotFoundPage } from './NotFoundPage';
 import { HubHead } from '../site/pages/lazy';
 import { copy } from '../copy';
@@ -188,8 +189,17 @@ export function EpisodePage() {
     dismissShare();
   }, [meta?.id, dismissShare]);
 
+  /*
+   * 015: an episode with no video is upcoming - no stage, so nothing to sync
+   * a feed to, and its data is not fetched. `?fake=1` in dev still opens it,
+   * because that is how an episode is authored before its video exists.
+   */
+  const playable =
+    meta !== undefined &&
+    (hasVideo(meta) || (import.meta.env.DEV && searchParams.get('fake') === '1'));
+
   useEffect(() => {
-    if (!meta) return;
+    if (!meta || !playable) return;
     let live = true;
     setEpisode(null);
     setFailed(false);
@@ -204,7 +214,7 @@ export function EpisodePage() {
     return () => {
       live = false;
     };
-  }, [meta]);
+  }, [meta, playable]);
 
   const party = episode ? episode.initialState.party : EMPTY_PARTY;
   const state = episode ? reduceTo(episode, t) : null;
@@ -230,6 +240,7 @@ export function EpisodePage() {
   if (!validId) return <NotFoundPage />;
   if (!show) return null;
   if (!meta) return <NotFoundPage />;
+  if (!playable) return <EpisodeUpcoming episode={meta} />;
 
   // The episode being watched, hoisted out of `meta` so the closures below (the
   // rail panel, the strip, the phone sheet) can carry it into the Registry's

@@ -16,7 +16,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import type { ReactNode } from 'react';
 import type { EpisodeData } from './types';
 import { fetchEpisode } from './load';
-import { orderedEpisodes } from './show';
+import { hasVideo, orderedEpisodes } from './show';
 import type { RegistryIndexResult } from '../engine/registry';
 import { registryIndex } from '../engine/registry';
 import { useShow } from './ShowContext';
@@ -70,7 +70,8 @@ export function RegistryIndexProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!requested || show === null || started.current) return;
     started.current = true;
-    const metas = orderedEpisodes(show);
+    // 015: aired episodes only - an upcoming one has filed nothing yet.
+    const metas = orderedEpisodes(show).filter(hasVideo);
     void Promise.allSettled(metas.map((meta) => fetchEpisode(meta)))
       .then((results) => {
         const next = new Map<number, EpisodeData | null>();
