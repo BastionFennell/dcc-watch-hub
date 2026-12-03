@@ -1,13 +1,13 @@
 # Tasks: 015 cast cards and the pre-launch front door
 
-- [ ] T1500 Spec, plan, tasks; constitution 1.5.3 (route list gains `/card/:id`); CLAUDE.md and
+- [X] T1500 Spec, plan, tasks; constitution 1.5.3 (route list gains `/card/:id`); CLAUDE.md and
       `.specify/feature.json` point at 015.
-- [ ] T1501 `hasVideo` in `src/data/show.ts`; `hubLive` requires a video. Tests. (FR-1510)
-- [ ] T1502 `show.json`: the two named episodes, upcoming; Episode 3 and Floor 2 out;
+- [X] T1501 `hasVideo` in `src/data/show.ts`; `hubLive` requires a video. Tests. (FR-1510)
+- [X] T1502 `show.json`: the two named episodes, upcoming; Episode 3 and Floor 2 out;
       `contactEmail`. Type and fixtures. (FR-1511, FR-1503)
-- [ ] T1503 `EpisodeRow` upcoming state; `/watch` and `/` latest logic; crawler page button;
+- [X] T1503 `EpisodeRow` upcoming state; `/watch` and `/` latest logic; crawler page button;
       JSON-LD lists aired episodes only. Tests. (FR-1512, FR-1515)
-- [ ] T1504 `/ep/:id` upcoming notice; Codex indexes aired episodes and has an empty notice. Tests.
+- [X] T1504 `/ep/:id` upcoming notice; Codex indexes aired episodes and has an empty notice. Tests.
       (FR-1513, FR-1514)
 - [ ] T1505 `CardPage` at `/card/:id`: route, lazy chunk, preload, prerender, sitemap. Tests.
       (FR-1500..1505)

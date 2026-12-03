@@ -14,13 +14,6 @@
             1,
             2
           ]
-        },
-        {
-          "floor": 2,
-          "label": "Floor 2",
-          "episodes": [
-            3
-          ]
         }
       ]
     }
@@ -28,36 +21,21 @@
   "episodes": [
     {
       "id": 1,
-      "title": "Episode 1 - The World Dungeon",
-      "youtubeId": "aqz-KE-bpKQ",
+      "title": "Episode 1 - Lights, Camera, Action",
+      "youtubeId": "",
       "floor": 1,
       "durationSec": 635,
       "dataUrl": "/data/ep1.json",
-      "premiereAt": "2026-08-13T17:00:00Z",
-      "hubLiveAt": "2026-08-15T17:00:00Z",
       "summary": "The crew wakes up under a demolished world and finds out what the show expects of them."
     },
     {
       "id": 2,
-      "title": "Episode 2 - The Meat District",
-      "youtubeId": "eRsGyueVLvQ",
+      "title": "Episode 2 - Snack Attack",
+      "youtubeId": "",
       "floor": 1,
       "durationSec": 888,
       "dataUrl": "/data/ep2.json",
-      "premiereAt": "2026-08-27T17:00:00Z",
-      "hubLiveAt": "2026-08-29T17:00:00Z",
       "summary": "Business on Floor 1 means dealing with the neighbors, and the neighbors here sell meat."
-    },
-    {
-      "id": 3,
-      "title": "Episode 3 - Descent",
-      "youtubeId": "R6MlUcmOul8",
-      "floor": 2,
-      "durationSec": 734,
-      "dataUrl": "/data/ep3.json",
-      "premiereAt": "2026-09-10T17:00:00Z",
-      "hubLiveAt": "2026-09-12T17:00:00Z",
-      "summary": "The stairs down are open, and Floor 2 is colder, stranger and much less patient."
     }
   ],
   "links": {
@@ -67,6 +45,7 @@
     "bluesky": "https://bsky.app/profile/dungeoncrawlcast.bsky.social",
     "instagram": "https://www.instagram.com/dungeoncrawlcast/"
   },
+  "contactEmail": "dungeoncrawlcast@gmail.com",
   "registryUrl": "/data/npcs.json",
   "spellsUrl": "/data/spells.json"
 }

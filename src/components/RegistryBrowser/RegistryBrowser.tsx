@@ -4,7 +4,7 @@ import type { EntityKind, EpisodeData } from '../../data/types';
 import { useShow } from '../../data/ShowContext';
 import { useRegistry } from '../../data/RegistryContext';
 import { useRegistryIndex } from '../../data/RegistryIndexContext';
-import { orderedEpisodes } from '../../data/show';
+import { hasVideo, orderedEpisodes } from '../../data/show';
 import type { RegistryScope } from '../../engine/registry';
 import {
   matchesRegistryQuery,
@@ -161,7 +161,7 @@ export function RegistryBrowser({
     }
   }, [focusId, ready]);
 
-  const metas = show === null ? [] : orderedEpisodes(show);
+  const metas = show === null ? [] : orderedEpisodes(show).filter(hasVideo);
   const episodeTitles = new Map(metas.map((meta) => [meta.id, meta.title]));
 
   const visible = scoped.filter(

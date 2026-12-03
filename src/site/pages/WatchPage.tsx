@@ -11,7 +11,7 @@
 import { useCallback, useRef } from 'react';
 import { useShow } from '../../data/ShowContext';
 import { useCrawlers } from '../../data/CrawlersContext';
-import { episodesByFloor } from '../../data/show';
+import { episodesByFloor, hasVideo } from '../../data/show';
 import { useNow } from '../useNow';
 import { Seo } from '../seo';
 import { siteCopy } from '../copy';
@@ -45,7 +45,13 @@ export function WatchPage() {
    * engine is given.
    */
   const listed = groups.flatMap((group) => group.episodes);
-  const latest = listed.at(-1);
+  /*
+   * 015: "latest", the jump to it and the structured data are about episodes a
+   * viewer can watch. An upcoming one is listed, but it is not the latest
+   * anything, and a search engine is not told it is a video.
+   */
+  const aired = listed.filter(hasVideo);
+  const latest = aired.at(-1);
 
   const latestRef = useRef<HTMLElement | null>(null);
   const jump = useCallback(() => {
@@ -72,7 +78,7 @@ export function WatchPage() {
         description={siteCopy.watchDescription}
         canonicalPath="/watch"
         ogImage={siteCopy.ogSiteImage}
-        jsonLd={listed.length === 0 ? undefined : episodeListJsonLd(listed)}
+        jsonLd={aired.length === 0 ? undefined : episodeListJsonLd(aired)}
       />
 
       <div className={page.head}>
@@ -81,7 +87,7 @@ export function WatchPage() {
           {siteCopy.watchTitle}
         </h1>
         <p className={page.lead}>{siteCopy.watchLead}</p>
-        {listed.length > 1 ? (
+        {aired.length > 1 ? (
           <div className={styles.jumpRow}>
             <button type="button" className={styles.jump} onClick={jump}>
               {siteCopy.jumpToLatest}
@@ -125,7 +131,7 @@ export function WatchPage() {
         </section>
       ))}
 
-      {listed.length > 1 ? (
+      {aired.length > 1 ? (
         <p className={styles.jumpRow}>
           <a className={styles.jump} href="#top">
             {siteCopy.backToTop}

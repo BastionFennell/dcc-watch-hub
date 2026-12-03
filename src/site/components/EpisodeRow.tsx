@@ -2,9 +2,14 @@
  * One episode, everywhere an episode is listed (011 §3.2): the still, the
  * title, its floor and running time, the spoiler-safe summary, the gated
  * button, and - while the System feed is still shut - how long the wait is.
+ *
+ * An upcoming episode (015: named, no video yet) keeps its number, title and
+ * summary and loses everything that would need a video: the host's still, the
+ * running time and the button. One chip says it is coming, and that is all.
  */
 import type { Ref } from 'react';
 import type { EpisodeMeta, ShowLinks } from '../../data/types';
+import { hasVideo } from '../../data/show';
 import { countdown, hubLive, msUntilHubLive } from '../gate';
 import { asset, episodeThumb, formatDuration } from '../media';
 import { siteCopy } from '../copy';
@@ -35,6 +40,7 @@ export function EpisodeRow({
   hideFloor = false,
   rowRef,
 }: EpisodeRowProps) {
+  const upcoming = !hasVideo(episode);
   const locked = !hubLive(episode, now);
 
   return (
@@ -46,14 +52,22 @@ export function EpisodeRow({
       /* A scroll target needs somewhere to put the outline it gets on focus. */
       {...(latest ? { tabIndex: -1 } : {})}
     >
-      <img
-        className={styles.thumb}
-        src={asset(episodeThumb(episode))}
-        alt=""
-        /* Every list of episodes is below the fold by the second row, and the
-           first costs nothing to defer either (011 §7). */
-        loading="lazy"
-      />
+      {upcoming ? (
+        /* No video, so no still to borrow from the host: the show's own mark
+           on the panel colour, the same frame the still will fill. */
+        <div className={`${styles.thumb} ${styles.thumbEmpty}`} data-testid={`upcoming-${episode.id}`}>
+          <img src={asset('/img/dcc-mark.svg')} alt="" width={48} height={48} loading="lazy" />
+        </div>
+      ) : (
+        <img
+          className={styles.thumb}
+          src={asset(episodeThumb(episode))}
+          alt=""
+          /* Every list of episodes is below the fold by the second row, and the
+             first costs nothing to defer either (011 §7). */
+          loading="lazy"
+        />
+      )}
       <div className={styles.body}>
         <p className={styles.meta}>
           <span>{siteCopy.episodeLabel(episode.id)}</span>
@@ -63,8 +77,12 @@ export function EpisodeRow({
               <span>{siteCopy.floorLabel(episode.floor)}</span>
             </>
           )}
-          <span className={styles.dot}>·</span>
-          <span className={styles.duration}>{formatDuration(episode.durationSec)}</span>
+          {upcoming ? null : (
+            <>
+              <span className={styles.dot}>·</span>
+              <span className={styles.duration}>{formatDuration(episode.durationSec)}</span>
+            </>
+          )}
           {latest ? <span className={styles.latest}>{siteCopy.latestChip}</span> : null}
         </p>
         <h3 className={styles.title}>{episode.title}</h3>
@@ -72,18 +90,26 @@ export function EpisodeRow({
           <p className={styles.summary}>{episode.summary}</p>
         )}
         <div className={styles.actions}>
-          <GatedCta
-            episode={episode}
-            now={now}
-            links={links}
-            /* hub_open or outbound, depending which way the gate is pointing. */
-            onTrack={(cta) => trackCta(cta, episode.id)}
-          />
-          {locked ? (
-            <p className={styles.chip} data-testid={`countdown-${episode.id}`}>
-              {siteCopy.countdownChip(countdown(msUntilHubLive(episode, now)))}
+          {upcoming ? (
+            <p className={styles.chip} data-testid={`coming-soon-${episode.id}`}>
+              {siteCopy.comingSoonChip}
             </p>
-          ) : null}
+          ) : (
+            <>
+              <GatedCta
+                episode={episode}
+                now={now}
+                links={links}
+                /* hub_open or outbound, depending which way the gate is pointing. */
+                onTrack={(cta) => trackCta(cta, episode.id)}
+              />
+              {locked ? (
+                <p className={styles.chip} data-testid={`countdown-${episode.id}`}>
+                  {siteCopy.countdownChip(countdown(msUntilHubLive(episode, now)))}
+                </p>
+              ) : null}
+            </>
+          )}
         </div>
       </div>
     </article>

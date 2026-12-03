@@ -31,6 +31,16 @@ export function orderedEpisodeIds(show: Show): number[] {
   return ids;
 }
 
+/**
+ * Has this episode been published anywhere a viewer can watch it (015)? An
+ * empty `youtubeId` is how `show.json` says "named, not out yet": the episode
+ * is listed as upcoming, and nothing treats it as aired - no feed, no dossier
+ * card, no Codex entries.
+ */
+export function hasVideo(episode: EpisodeMeta): boolean {
+  return episode.youtubeId !== '';
+}
+
 export function findEpisode(show: Show, id: number): EpisodeMeta | undefined {
   return show.episodes.find((episode) => episode.id === id);
 }

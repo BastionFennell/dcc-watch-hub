@@ -15,7 +15,9 @@ function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, 'utf8')) as unknown;
 }
 
-const show: Show = normalizeShow(readJson(resolve(root, 'public/data/show.json')));
+// 015: the sample show (three released episodes) is a fixture now - the live
+// show.json is pre-launch, and a gate test needs episodes that have aired.
+const show: Show = normalizeShow(readJson(resolve(root, 'src/test/sample-show.json')));
 
 function loadEpisode(meta: EpisodeMeta) {
   return normalizeEpisode(readJson(resolve(root, `public${meta.dataUrl}`)));

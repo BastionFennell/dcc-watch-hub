@@ -17,6 +17,7 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
 import { useShow } from '../../data/ShowContext';
+import { hasVideo } from '../../data/show';
 import { useCrawlers } from '../../data/CrawlersContext';
 import { NotFoundPage } from '../../pages/NotFoundPage';
 import { useNow } from '../useNow';
@@ -69,7 +70,9 @@ export function CrawlerPage() {
   // claiming this one (no cast file yet) costs the credit, not the page.
   const player = playerOf(cast, profile.id);
   const links = show?.links ?? NO_LINKS;
-  const opener = show === null ? undefined : (firstEpisode(show) ?? undefined);
+  const first = show === null ? null : firstEpisode(show);
+  // 015: "Start at Episode 1" is a promise, so it waits until Episode 1 exists.
+  const opener = first !== null && hasVideo(first) ? first : undefined;
 
   return (
     <div className={`${page.page} ${styles.page}`}>

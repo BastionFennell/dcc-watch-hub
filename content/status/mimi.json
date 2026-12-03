@@ -20,16 +20,6 @@
       "chips": ["STATIC DIVINER", "RESONANT VISOR", "RANK 3310"],
       "level": null,
       "condition": "alive"
-    },
-    {
-      "episode": 3,
-      "kind": "update",
-      "onCamera": true,
-      "title": "Mimi names the cold before it speaks",
-      "body": "She calls the thing on the Brine Stairs by name while it is still deciding whether to have one. The frost leaves a scar along her jaw that the Cartographer Sigil does nothing about.",
-      "chips": ["COLD READING", "FROST SCAR", "CARTO. SIGIL"],
-      "level": null,
-      "condition": "alive"
     }
   ]
 }

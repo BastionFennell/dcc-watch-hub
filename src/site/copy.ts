@@ -35,6 +35,8 @@ export const siteCopy = {
   browseEveryEpisode: 'Browse every episode',
   /** Shown on an episode whose feed has not opened yet (011 §3.2). */
   countdownChip: (left: string) => `Augmented Viewer unlocks in ${left}`,
+  /** An episode the show has named but not released (015): the row's only action. */
+  comingSoonChip: 'Coming soon',
 
   // --- home sections
   latestEpisodeTitle: 'Latest episode',

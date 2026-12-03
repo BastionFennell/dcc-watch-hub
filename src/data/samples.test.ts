@@ -35,7 +35,7 @@ import {
 import { quietBody, quietTitle } from '../site/dossier/quiet';
 import { resolveSpell, spellIndex } from '../engine/spells';
 import { fromInitialState } from '../engine/state';
-import { orderedEpisodeIds } from './show';
+import { hasVideo, orderedEpisodeIds } from './show';
 
 const root = resolve(__dirname, '../..');
 // 007 extends the 003 contracts: the episode gains the `npc` branch, the show
@@ -51,7 +51,8 @@ const episodeSchemaPath = resolve(root, 'specs/009-mana/contracts/episode.schema
 // 011 extends the show contract again (tagline / pitch / cadence / trailer, the
 // optional social links, and per episode premiereAt / hubLiveAt / summary /
 // ogImage) and adds the crawler roster's own schema.
-const showSchemaPath = resolve(root, 'specs/011-front-door/contracts/show.schema.json');
+// 015 amends it once more: an empty `youtubeId` (upcoming) and `contactEmail`.
+const showSchemaPath = resolve(root, 'specs/015-card-and-prelaunch/contracts/show.schema.json');
 // 014 amends the roster schema (no `player`) and adds the cast's own.
 const crawlersSchemaPath = resolve(root, 'specs/011-front-door/contracts/crawlers.schema.json');
 const castSchemaPath = resolve(root, 'specs/014-cast-page/contracts/cast.schema.json');
@@ -103,28 +104,28 @@ describe('public/data/show.json', () => {
   });
 
   /*
-   * Every sample episode is published AND past its hub gate, so the shipped data
-   * shows the "Watch in the Augmented Viewer" side of the CTA. To exercise the other side
-   * by hand, push one episode's `hubLiveAt` into the future: the gate is a pure
-   * comparison against `Date.now()` and nothing else has to change.
+   * 015: the show is pre-launch. Both episodes are named and neither is out, so
+   * neither carries a video id or a date - an invented premiere would be a
+   * promise. When one is released it gains `youtubeId`, `premiereAt` and
+   * `hubLiveAt` together, and this test is the one to rewrite.
    */
-  it('dates every episode: premiered, then unlocked about two days later', () => {
+  it('lists the two named episodes as upcoming: no video, no dates, a summary each', () => {
     const show = showRaw as Show;
-    const now = Date.now();
+    expect(show.episodes.map((episode) => episode.title)).toEqual([
+      'Episode 1 - Lights, Camera, Action',
+      'Episode 2 - Snack Attack',
+    ]);
     for (const episode of show.episodes) {
-      expect(episode.premiereAt, `ep${episode.id} premiereAt`).toBeTruthy();
-      expect(episode.hubLiveAt, `ep${episode.id} hubLiveAt`).toBeTruthy();
-      const premiere = Date.parse(episode.premiereAt as string);
-      const live = Date.parse(episode.hubLiveAt as string);
-      expect(Number.isNaN(premiere), `ep${episode.id} premiereAt parses`).toBe(false);
-      expect(live - premiere, `ep${episode.id} unlocks after it premieres`).toBeGreaterThan(0);
-      expect(live, `ep${episode.id} is already unlocked`).toBeLessThan(now);
+      expect(hasVideo(episode), `ep${episode.id} has no video`).toBe(false);
+      expect(episode.premiereAt, `ep${episode.id} premiereAt`).toBeUndefined();
+      expect(episode.hubLiveAt, `ep${episode.id} hubLiveAt`).toBeUndefined();
       expect(episode.summary, `ep${episode.id} summary`).toBeTruthy();
     }
-    const third = show.episodes.find((episode) => episode.id === 3);
-    const gap =
-      Date.parse(third?.hubLiveAt as string) - Date.parse(third?.premiereAt as string);
-    expect(gap).toBe(2 * 24 * 60 * 60 * 1000);
+    expect(airedEpisodes(show, Date.now())).toEqual([]);
+  });
+
+  it('carries the contact address the cast cards print (015)', () => {
+    expect((showRaw as Show).contactEmail).toBe('dungeoncrawlcast@gmail.com');
   });
 
   /*
@@ -738,7 +739,16 @@ const validateDossierSchema = ajv.compile(
  * at an authoring date would stop noticing the day episode 4 aired.
  */
 const dossierNow = Date.now();
-const aired = airedEpisodes(show, dossierNow).map((episode) => episode.id);
+/*
+ * 015: nothing has aired on the live show, which would make every assertion
+ * below vacuous. So the dossier is proved against the show as it will be the
+ * day both episodes are out: the same file, each episode given a video.
+ */
+const released: Show = {
+  ...show,
+  episodes: show.episodes.map((episode) => ({ ...episode, youtubeId: 'aaaaaaaaaaa' })),
+};
+const aired = airedEpisodes(released, dossierNow).map((episode) => episode.id);
 const crawlerIds = validateCrawlers(crawlersRaw).crawlers.map((crawler) => crawler.id);
 
 /**
@@ -779,7 +789,7 @@ describe('content/status/*.json', () => {
 
   /*
    * The feature's invariant, proved on the shipped data: one card per aired
-   * episode for everyone, whether the author wrote three cards (mimi), one
+   * episode for everyone, whether the author wrote two cards (mimi), one
    * (xo) or none at all (veil).
    */
   it('compiles to exactly one card per aired episode, for all four', () => {
@@ -787,7 +797,7 @@ describe('content/status/*.json', () => {
       const parsed = parseAuthored(readJson(resolve(contentDir, `${crawler.id}.json`)), crawler.id);
       const file = compileDossier({
         crawler,
-        show,
+        show: released,
         authored: parsed.updates,
         levelAt: () => null,
         now: dossierNow,

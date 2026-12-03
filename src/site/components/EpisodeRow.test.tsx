@@ -64,4 +64,20 @@ describe('EpisodeRow', () => {
     const { container } = renderRow(gate, { ...episode, ogImage: '/og/ep3.png' });
     expect(container.querySelector('img')).toHaveAttribute('src', '/og/ep3.png');
   });
+
+  /* 015 FR-1512: named, not released. */
+  it('shows an upcoming episode as coming soon, with nothing that needs a video', () => {
+    const { container } = renderRow(gate, { ...episode, youtubeId: '' });
+    expect(screen.getByRole('heading')).toHaveTextContent(episode.title);
+    expect(screen.getByText('The stairs down are open.')).toBeInTheDocument();
+    expect(screen.getByTestId('coming-soon-3')).toHaveTextContent(siteCopy.comingSoonChip);
+    // No watch button, no countdown, no running time, no still from the host.
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(screen.queryByTestId('countdown-3')).toBeNull();
+    expect(screen.queryByText('12:14')).toBeNull();
+    for (const img of container.querySelectorAll('img')) {
+      expect(img.getAttribute('src')).not.toContain('ytimg.com');
+    }
+    expect(screen.getByTestId('upcoming-3')).toBeInTheDocument();
+  });
 });

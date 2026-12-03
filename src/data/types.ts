@@ -22,6 +22,7 @@ export interface Season {
 export interface EpisodeMeta {
   id: number;
   title: string;
+  /** Empty means upcoming: named, not released (015, `hasVideo` in `show.ts`). */
   youtubeId: string;
   floor: number;
   durationSec: number;
@@ -78,6 +79,8 @@ export interface Show {
   cadence?: string;
   /** The hero embed on `/`; falls back to the newest episode when absent. */
   trailerYoutubeId?: string;
+  /** The show's contact address, printed on the cast cards (015). Absent means no row. */
+  contactEmail?: string;
 }
 
 /* ------------------------------------------------- front door (011) */
