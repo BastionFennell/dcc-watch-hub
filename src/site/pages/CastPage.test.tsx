@@ -104,11 +104,8 @@ describe('CastPage', () => {
     const plays = within(card('madio')).getByRole('link', { name: 'Plays Ronald Hudson' });
     expect(plays).toHaveAttribute('href', '/crawlers/ronald');
     expect(within(card('bastion')).getByText('The System AI').closest('a')).toBeNull();
-    // His one link is his own (the show's Discord, 015), not the role line.
-    expect(within(card('bastion')).getAllByRole('link')).toHaveLength(1);
-    expect(
-      within(card('bastion')).getByRole('link', { name: siteCopy.platform.discord }),
-    ).toHaveAttribute('href', 'https://discord.gg/9ezX89epYD');
+    // He lists no links of his own: the way to reach him is the show's address.
+    expect(within(card('bastion')).queryAllByRole('link')).toHaveLength(0);
   });
 
   it('draws the link pills with the right label, address and safety rule', () => {

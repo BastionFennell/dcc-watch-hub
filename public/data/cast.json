@@ -97,12 +97,7 @@
         "card": "/img/cast/bastion.webp",
         "credit": "/img/cast/bastion-sm.webp"
       },
-      "links": [
-        {
-          "kind": "discord",
-          "url": "https://discord.gg/9ezX89epYD"
-        }
-      ]
+      "links": []
     }
   ]
 }
