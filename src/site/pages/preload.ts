@@ -13,6 +13,7 @@
  */
 import {
   CardPage,
+  CastMemberPage,
   CastPage,
   CommunityPage,
   CrawlerPage,
@@ -36,6 +37,7 @@ const PRELOADABLE: { preload: () => Promise<void> }[] = [
   CrawlersPage,
   CrawlerPage,
   CastPage,
+  CastMemberPage,
   CardPage,
   CommunityPage,
 ];

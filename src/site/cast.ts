@@ -18,13 +18,18 @@ export function playerOf(cast: readonly CastMember[], crawlerId: string): CastMe
   return cast.find((member) => member.crawlerId === crawlerId);
 }
 
-/** `madio` -> `/card/madio`: one person's virtual business card (015). */
+/** `madio` -> `/cast/madio`: one person's own page, where their card's code lands (015). */
+export function castMemberPath(id: string): string {
+  return `/cast/${id}`;
+}
+
+/** `madio` -> `/card/madio`: the card they hold up - the band and the code (015). */
 export function cardPath(id: string): string {
   return `/card/${id}`;
 }
 
 /**
- * The QR image of that card's own URL (015). Written at build time by
+ * The QR image that opens that person's page (015). Written at build time by
  * `scripts/build-card-qr.ts` into `public/img/card-qr/`, one file per member,
  * so the page ships a picture rather than an encoder.
  */

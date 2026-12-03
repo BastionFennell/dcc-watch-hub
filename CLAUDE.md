@@ -1,6 +1,7 @@
-Active feature: `specs/015-card-and-prelaunch/` (branch `015-card-and-prelaunch`) - `/card/:id`, one
-virtual business card per cast member (photo, role, show pitch, contact, links, a build-time QR of
-the card's own URL); and the pre-launch front door: an episode with an empty `youtubeId` is
+Active feature: `specs/015-card-and-prelaunch/` (branch `015-card-and-prelaunch`) - per cast member,
+`/card/:id` (the one-screen card they hold up: band and a build-time QR, no site header, noindex)
+and `/cast/:id` (the page the code opens: bio, crawler, show pitch, contact, links); and the
+pre-launch front door: an episode with an empty `youtubeId` is
 "upcoming" (`hasVideo` in `src/data/show.ts`), never aired, and `/ep/:id` shows a System notice for
 it. Plan: `specs/015-card-and-prelaunch/plan.md`. 014 (`/cast`) is on `main`.
 Features 001-012 are on `main` and documented under `specs/0*/` (013 was a data-only change).

@@ -2,8 +2,10 @@
 
 ## The cards
 
-- Every member of `public/data/cast.json` has a card at `/card/<id>`, for example `/card/bastion`.
-- The QR on a card encodes that card's own URL. The images are written by
+- Every member of `public/data/cast.json` has a card at `/card/<id>` (for example `/card/bastion`)
+  and a page at `/cast/<id>`. The card is what you hold up or screenshot; the page is where its
+  code lands.
+- The QR on a card encodes that member's page URL. The images are written by
   `npm run build:card-qr` (it runs on every `npm run dev` and `npm run build`) into
   `public/img/card-qr/`, which is gitignored.
 - The contact address is `contactEmail` in `public/data/show.json`. Remove the field and the row

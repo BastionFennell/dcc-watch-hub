@@ -237,7 +237,11 @@ export const siteCopy = {
    * name, the role, the pitch and the links are all data.
    */
   /** The code has no caption (author, 2026-12-03); this names it for a screen reader. */
-  cardQrAlt: (name: string) => `QR code for ${name}'s Dungeon Crawl Cast card`,
+  cardQrAlt: (name: string) => `QR code for ${name}'s Dungeon Crawl Cast page`,
+  /** The card's head: it is a tool for the cast, so it says what it is. */
+  cardTitle: (name: string) => `${name}'s card`,
+  /** On a member's page: the way to the card they hold up. */
+  cardShowLink: 'Show as a card',
   /** The label over the show's address; the address itself is the link text. */
   cardContactLabel: 'Contact the show',
   cardFollowLabel: 'Follow the show',

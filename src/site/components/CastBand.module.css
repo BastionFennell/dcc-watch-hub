@@ -1,0 +1,135 @@
+/*
+ * The violet band that heads a cast member's card and their page (015): the
+ * show's mark and name, then the person - photo, name, role, pronouns.
+ *
+ * `data-size="large"` is the card held up on a phone, where the band is half
+ * the picture; the default is the page, where it is a heading.
+ */
+
+/*
+ * The show's violet with the page's own halftone and one diagonal of light
+ * across it - the same two moves the site's backdrop makes, at card size.
+ */
+.band {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-7) var(--space-7);
+  background:
+    radial-gradient(rgb(255 255 255 / 9%) 1.4px, transparent 1.6px) 0 0 / 12px 12px,
+    linear-gradient(118deg, transparent 0 56%, rgb(255 255 255 / 9%) 56% 80%, transparent 80%),
+    var(--show, var(--brand-deep));
+  border-bottom: 1px solid var(--brand-line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.brand > img {
+  display: block;
+  flex: none;
+}
+
+.who {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  /* Top-aligned, so the name sits at the same height on every card. */
+  align-items: start;
+  column-gap: var(--space-7);
+}
+
+.photo {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border: 2px solid #fff;
+  border-radius: var(--radius-md);
+  box-shadow: 4px 4px 0 var(--action-ink, var(--panel-deep));
+  /* What shows while the photo loads, or if it never does. */
+  background: var(--brand-deep);
+}
+
+.whoText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* The home page tagline's voice, at a name's size. */
+.name {
+  color: #fff;
+  font-size: clamp(22px, 7.5vw, 34px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 var(--action-ink, var(--panel-deep));
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* A gold label: dark ink on the action colour, as every label on the site is. */
+.role {
+  color: var(--action-ink, var(--system-pill-fg));
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 800;
+  /* Tall enough that two lines of gold do not touch. */
+  line-height: 2.1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* The fill is on the text itself, cloned per line: each line hugs its words. */
+.role > span {
+  padding: 4px 9px;
+  background: var(--action, transparent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.pronouns {
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+}
+
+/* ------------------------------------------------- the card held up (large) */
+
+.band[data-size='large'] {
+  gap: var(--space-7);
+  padding: var(--space-7) var(--space-7) var(--space-8);
+}
+
+.band[data-size='large'] .who {
+  grid-template-columns: 112px minmax(0, 1fr);
+}
+
+.band[data-size='large'] .photo {
+  width: 112px;
+  height: 112px;
+}
+
+.band[data-size='large'] .name {
+  font-size: clamp(26px, 9vw, 40px);
+}
+
+.band[data-size='large'] .role {
+  font-size: var(--text-xs);
+}

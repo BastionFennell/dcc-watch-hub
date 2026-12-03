@@ -1,31 +1,16 @@
 /*
- * `/card/:id` (015). A card is a card: one 420 px column, centred, at every
- * width. At 375 px it is the screen; on a desktop it is still something you
- * could hold.
- *
- * It wears the front door's look the way the Discord block does: a violet band
- * for the show, a hard gold shadow under the whole object, and gold only where
- * it is a label (the role) or something to press (the address).
+ * `/card/:id` (015): the card held up on a phone. The screen is the frame - one
+ * object, centred both ways on the site's own backdrop, with nothing above or
+ * below it - so a screenshot of it is the card and nothing else.
  */
-.page {
+.screen {
+  display: flex;
   align-items: center;
-}
-
-/*
- * On a phone the card is the screen: less air above it, so the code sits
- * higher on the holder's display. Doubled selector, because the shell's own
- * `.page` sets the same properties at the same weight.
- */
-.page.page {
-  padding-top: var(--space-6);
-}
-
-/* From 900 px the footer lines up under the card instead of running past it. */
-@media (min-width: 900px) {
-  .page.page {
-    max-width: calc(420px + 2 * var(--space-8) + 6px);
-    padding-top: var(--space-9);
-  }
+  justify-content: center;
+  /* The small viewport: what is left when the browser's bars are showing. */
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--space-6) var(--space-7);
 }
 
 .card {
@@ -34,7 +19,7 @@
   width: calc(100% - 6px);
   max-width: 420px;
   min-width: 0;
-  /* Room for the offset shadow, so it never touches the page edge on a phone. */
+  /* Room for the offset shadow, so it never touches the screen edge. */
   margin-right: 6px;
   background: var(--panel);
   border: 1px solid var(--brand-line);
@@ -43,132 +28,14 @@
   overflow: hidden;
 }
 
-/* ------------------------------------------------------------------ band */
-
-/*
- * The show's violet with the page's own halftone and one diagonal of light
- * across it - the same two moves the site's backdrop makes, at card size.
- */
-.band {
+.code {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
-  padding: var(--space-6) var(--space-7) var(--space-7);
-  background:
-    radial-gradient(rgb(255 255 255 / 9%) 1.4px, transparent 1.6px) 0 0 / 12px 12px,
-    linear-gradient(118deg, transparent 0 56%, rgb(255 255 255 / 9%) 56% 80%, transparent 80%),
-    var(--show, var(--brand-deep));
-  border-bottom: 1px solid var(--brand-line);
-}
-
-.brand {
-  display: flex;
   align-items: center;
-  gap: var(--space-4);
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.brand > img {
-  display: block;
-  flex: none;
-}
-
-.who {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  /* Top-aligned, so the name sits at the same height on every card. */
-  align-items: start;
-  column-gap: var(--space-7);
-}
-
-.photo {
-  display: block;
-  width: 96px;
-  height: 96px;
-  object-fit: cover;
-  border: 2px solid #fff;
-  border-radius: var(--radius-md);
-  box-shadow: 4px 4px 0 var(--action-ink, var(--panel-deep));
-  /* What shows while the photo loads, or if it never does. */
-  background: var(--brand-deep);
-}
-
-.whoText {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-4);
+  /* A taller screen gives the code more air; a short one keeps it all in view. */
+  gap: clamp(var(--space-6), 2.4svh, var(--space-8));
+  padding: clamp(var(--space-7), 4.4svh, 44px) var(--space-7) clamp(var(--space-6), 3svh, 32px);
   min-width: 0;
-}
-
-/* The home page tagline's voice, at a name's size. */
-.name {
-  color: #fff;
-  font-size: clamp(22px, 7.5vw, 34px);
-  font-weight: 900;
-  font-style: italic;
-  line-height: 1;
-  letter-spacing: -0.005em;
-  text-transform: uppercase;
-  text-shadow: 3px 3px 0 var(--action-ink, var(--panel-deep));
-  overflow-wrap: break-word;
-  text-wrap: balance;
-}
-
-/* A gold label: dark ink on the action colour, as every label on the site is. */
-.role {
-  color: var(--action-ink, var(--system-pill-fg));
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  font-weight: 800;
-  /* Tall enough that two lines of gold do not touch. */
-  line-height: 2.1;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-wrap: balance;
-  overflow-wrap: break-word;
-}
-
-/* The fill is on the text itself, cloned per line: each line hugs its words. */
-.role > span {
-  padding: 4px 9px;
-  background: var(--action, transparent);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-.pronouns {
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  letter-spacing: 0.04em;
-}
-
-/* ------------------------------------------------------------------ body */
-
-.body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  padding: var(--space-7);
-  min-width: 0;
-}
-
-/*
- * The card's own links (the member's and the show's), restyled here only: on
- * the dark panel the shared pill's hairline all but disappears, and a 999 px
- * radius beside the square gold button reads as two different kits.
- */
-.body ul a {
-  border-color: var(--brand-line);
-  border-radius: var(--radius-md);
-  font-size: 14px;
-  font-weight: 600;
 }
 
 /*
@@ -178,10 +45,9 @@
  * does not care about it.
  */
 .qr {
-  align-self: center;
-  /* 259 px is seven whole pixels per module for a card URL's 37-module code. */
-  width: min(100%, 259px);
-  margin: var(--space-2) 5px var(--space-3) 0;
+  /* 296 px is eight whole pixels per module for a member URL's 37-module code. */
+  width: min(100%, 296px);
+  margin-right: 5px;
   background: #fff;
   border-radius: var(--radius-md);
   box-shadow: var(--action-shadow, 4px 4px 0 var(--brand-2));
@@ -195,156 +61,19 @@
   border-radius: var(--radius-md);
 }
 
-/* ----------------------------------------------------------- the crawler */
-
-.crawler {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
+/* The address the code carries, for a camera that will not cooperate. */
+.url {
+  display: inline-flex;
   align-items: center;
-  column-gap: var(--space-6);
-  padding: var(--space-4);
-  background: var(--panel-deep);
-  border: var(--border-hairline-2);
-  border-radius: var(--radius-lg);
+  min-height: 44px;
   color: var(--text);
-}
-
-.crawler:hover {
-  border-color: var(--brand-2);
-  color: var(--text);
-}
-
-.crawlerArt {
-  display: block;
-  width: 64px;
-  height: 64px;
-  object-fit: cover;
-  border-radius: var(--radius-md);
-}
-
-.crawlerText {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  min-width: 0;
-}
-
-.crawlerArchetype {
-  color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.crawlerName {
-  font-size: 16px;
-  font-weight: 700;
-  overflow-wrap: break-word;
-}
-
-/* ---------------------------------------------------------------- the bio */
-
-/* A reading size, the same one /cast sets these words in. */
-.bio {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  color: var(--ink-body);
-  font-size: 16px;
-  line-height: 1.6;
-}
-
-.bio > p:first-child {
-  color: var(--text);
-}
-
-/* -------------------------------------------------------------- the show */
-
-.showBlock {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  padding-top: var(--space-7);
-  border-top: 1px solid var(--hairline);
-  min-width: 0;
-}
-
-.showHead {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-
-.pitch {
-  color: var(--ink-body);
-  font-size: 15px;
-  line-height: 1.55;
-}
-
-.block {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  min-width: 0;
-}
-
-.label {
-  color: var(--text-2);
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-/* The address is the button: readable off the screen, tappable on it. */
-.email {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  /* The offset shadow is part of the button: it gets its own room on both sides. */
-  margin: 0 4px 4px 0;
-  padding: 0 var(--space-6);
-  border: 1px solid var(--action, var(--brand-line));
-  border-radius: var(--radius-md);
-  background: var(--action, var(--brand-2));
-  box-shadow: var(--action-shadow, none);
-  color: var(--action-ink, var(--brand-fg-2));
-  font-size: 15px;
-  font-weight: 800;
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
   text-align: center;
   overflow-wrap: anywhere;
 }
 
-.email:hover {
-  filter: brightness(1.08);
-  color: var(--action-ink, var(--brand-fg-2));
-}
-
-.email:focus-visible {
-  outline: 2px solid var(--brand-fg-2);
-  outline-offset: 2px;
-}
-
-.more {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-6);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--hairline);
-}
-
-.moreLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--brand-fg);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.moreLink:hover {
+.url:hover {
   color: var(--brand-fg-2);
 }

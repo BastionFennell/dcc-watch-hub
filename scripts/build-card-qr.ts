@@ -32,4 +32,4 @@ mkdirSync(out, { recursive: true });
 for (const target of targets) {
   writeFileSync(resolve(out, `${target.id}.svg`), await cardQrSvg(target.url));
 }
-console.log(`card-qr: wrote ${targets.length} code(s) under ${canonicalBase()}/card/`);
+console.log(`card-qr: wrote ${targets.length} code(s) for ${canonicalBase()}/cast/<id>`);

@@ -9,9 +9,11 @@ treats an upcoming episode as not aired with no further change. The hub's own su
 (`EpisodePage`, `RegistryIndexContext`) call `hasVideo` directly because they do not import the
 front door.
 
-**Cards are a marketing route.** `/card/:id` is a lazy chunk under `SiteLayout`, prerendered once
-per cast member (`routesFor` gains the cast), reading `show.json` and `cast.json` through the
-contexts every other marketing page uses.
+**Two marketing routes per cast member.** `/cast/:id` (the member's page) and `/card/:id` (the
+card they hold up) are lazy chunks under `SiteLayout`, each prerendered once per member
+(`routesFor` gains the cast), reading `show.json` and `cast.json` through the contexts every other
+marketing page uses. They share one component, `CastBand`. The card is the only route the app
+shell draws without the site header; `indexableRoutes` keeps it out of the sitemap.
 
 **QR at build time.** `scripts/build-card-qr.ts` (run from `predev` and `prebuild`, like the
 dossier) writes `public/img/card-qr/<id>.svg`, gitignored. It uses the `qrcode` devDependency;
@@ -28,7 +30,7 @@ nothing ships to the browser but five small SVG files.
 | V. Scope Discipline | Pass. Every change traces to FR-1500..1516. No vCard, no nav entry. |
 | VI. Author-Friendly Data | Pass. `show.json` gains one optional field (`contactEmail`). |
 | VII. Studio | Untouched. |
-| VIII. Front Door | Pass, with a PATCH: the route list gains `/card/:id`. Cards are prerendered, mobile-first, no autoplay. |
+| VIII. Front Door | Pass, with a PATCH: the route list gains `/cast/:id` and `/card/:id`. Both are prerendered, mobile-first, no autoplay; the card alone has no site header. |
 
 ## Complexity tracking
 

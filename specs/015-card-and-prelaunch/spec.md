@@ -19,28 +19,36 @@ can be handed to a stranger before launch - no filler videos, and the Augmented 
 
 ### US1 - A card to hand over (P1)
 
-Someone at a convention scans a code on a cast member's phone and lands on that person's card:
-who they are on the show, what the show is, how to reach the show, and where to follow it.
+A cast member holds up their card on their phone. Someone scans the code on it and lands on that
+person's page: who they are on the show, what the show is, how to reach it and where to follow it.
 
-- **FR-1500** `/card/:id` exists for every member of `cast.json`, prerendered, with the same head
-  tags every marketing route carries. An unknown id is the 404.
-- **FR-1501** The card shows, from data only: the member's photo, name, role line (the same line
-  `/cast` prints) and the show's title and pitch.
-- **FR-1502** The card shows a QR code that encodes the card's own canonical URL, dark on a light
-  panel with a quiet zone, large enough to scan from another phone at arm's length (at least 200 CSS
-  px at 375 px wide), and visible without scrolling on a 375 x 667 viewport.
-- **FR-1503** The card shows the show's contact address as a `mailto:` link whose visible text is
-  the address itself, when `show.json` carries one. No address, no row.
-- **FR-1504** The card shows the member's own links (`cast.json`) and the show's platforms
-  (`show.json`), each only when present.
-- **FR-1507** (design pass, 2026-12-03) The card carries the member's bio from `cast.json` when one
-  is written, at the reading size `/cast` uses. A player's card shows their crawler's bust on its
-  backdrop with the archetype and character name, linked to the crawler's page; it says nothing
-  about the crawler's condition. The code has no caption; its alt text names it.
-- **FR-1505** The card is not in the site navigation. It links to the member's `/cast#id` card and
-  to the front page.
-- **FR-1506** The QR images are generated at build time from `cast.json` and the canonical origin.
-  Nothing new ships to the browser.
+Two surfaces (author, 2026-12-03: "split the virtual business card and the card landing page"):
+
+**The card, `/card/:id`** - what is held up, and what gets screenshotted.
+
+- **FR-1500** `/card/:id` exists for every member of `cast.json`, prerendered. An unknown id is the
+  404. It is `noindex`, absent from the sitemap, and absent from the navigation.
+- **FR-1501** It is one screen with nothing around it: no site header, no footer, nothing that
+  scrolls at 360 x 640 and up. It shows the show's name, the member's photo, name, role line (the
+  line `/cast` prints) and pronouns, and the code.
+- **FR-1502** The code encodes the member's page (`/cast/:id`), dark on a light tile with its quiet
+  zone, at least 240 CSS px wide at 360 px and up, with no caption. Its alt text names it. Under it
+  is the address it encodes, readable, as a link to the same page.
+- **FR-1506** The code images are generated at build time from `cast.json` and the canonical
+  origin. Nothing new ships to the browser.
+
+**The member's page, `/cast/:id`** - where the code lands.
+
+- **FR-1508** `/cast/:id` exists for every member of `cast.json`, prerendered and indexable, with
+  the head tags every marketing route carries. An unknown id is the 404.
+- **FR-1507** It shows, from data only: the same band as the card; for a player, their crawler's
+  bust on its backdrop with the archetype and character name, linked to the crawler's page (and
+  nothing about the crawler's condition); the member's bio at the reading size `/cast` uses; and
+  their own links. Empty renders nothing.
+- **FR-1503** It shows the show's pitch and the show's contact address as a `mailto:` link whose
+  visible text is the address itself, when `show.json` carries one. No address, no row.
+- **FR-1504** It shows the show's platforms (`show.json`), each only when present.
+- **FR-1505** It carries no code. It links to `/cast`, to the front page and to the member's card.
 
 ### US2 - An honest front door before launch (P1)
 
@@ -66,7 +74,7 @@ placeholder videos.
 ## Out of scope
 
 - A "save to contacts" (vCard) download.
-- Cards in the navigation or linked from `/cast`.
+- Cards or member pages in the navigation, and links to them from the `/cast` cards.
 - Changing the hub's behaviour for an episode that has a video but whose `hubLiveAt` is in the
   future (unchanged from 011).
 - Deleting `public/data/ep*.json` or the authored dossier source; they are unreachable while the

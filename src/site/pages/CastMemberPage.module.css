@@ -1,0 +1,220 @@
+/*
+ * `/cast/:id` (015): one cast member's own page, and where their card's code
+ * lands. One 420 px column, centred, at every width - the same object as the
+ * card it was scanned from, opened up.
+ *
+ * It wears the front door's look the way the Discord block does: a violet band
+ * for the show (`CastBand`), a hard gold shadow under the whole object, and
+ * gold only where it is a label or something to press.
+ */
+.page {
+  align-items: center;
+}
+
+/*
+ * On a phone the card is the screen: less air above it, so the code sits
+ * higher on the holder's display. Doubled selector, because the shell's own
+ * `.page` sets the same properties at the same weight.
+ */
+.page.page {
+  padding-top: var(--space-6);
+}
+
+/* From 900 px the footer lines up under the card instead of running past it. */
+@media (min-width: 900px) {
+  .page.page {
+    max-width: calc(420px + 2 * var(--space-8) + 6px);
+    padding-top: var(--space-9);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 6px);
+  max-width: 420px;
+  min-width: 0;
+  /* Room for the offset shadow, so it never touches the page edge on a phone. */
+  margin-right: 6px;
+  background: var(--panel);
+  border: 1px solid var(--brand-line);
+  border-radius: var(--radius-lg);
+  box-shadow: 6px 6px 0 var(--action, transparent);
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ body */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-7);
+  min-width: 0;
+}
+
+/*
+ * The card's own links (the member's and the show's), restyled here only: on
+ * the dark panel the shared pill's hairline all but disappears, and a 999 px
+ * radius beside the square gold button reads as two different kits.
+ */
+.body ul a {
+  border-color: var(--brand-line);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------- the crawler */
+
+.crawler {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-6);
+  padding: var(--space-4);
+  background: var(--panel-deep);
+  border: var(--border-hairline-2);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+}
+
+.crawler:hover {
+  border-color: var(--brand-2);
+  color: var(--text);
+}
+
+.crawlerArt {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.crawlerText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.crawlerArchetype {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.crawlerName {
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+/* ---------------------------------------------------------------- the bio */
+
+/* A reading size, the same one /cast sets these words in. */
+.bio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  color: var(--ink-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.bio > p:first-child {
+  color: var(--text);
+}
+
+/* -------------------------------------------------------------- the show */
+
+.showBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-top: var(--space-7);
+  border-top: 1px solid var(--hairline);
+  min-width: 0;
+}
+
+.showHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.pitch {
+  color: var(--ink-body);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.label {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* The address is the button: readable off the screen, tappable on it. */
+.email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  /* The offset shadow is part of the button: it gets its own room on both sides. */
+  margin: 0 4px 4px 0;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--action, var(--brand-line));
+  border-radius: var(--radius-md);
+  background: var(--action, var(--brand-2));
+  box-shadow: var(--action-shadow, none);
+  color: var(--action-ink, var(--brand-fg-2));
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.email:hover {
+  filter: brightness(1.08);
+  color: var(--action-ink, var(--brand-fg-2));
+}
+
+.email:focus-visible {
+  outline: 2px solid var(--brand-fg-2);
+  outline-offset: 2px;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--hairline);
+}
+
+.moreLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--brand-fg);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.moreLink:hover {
+  color: var(--brand-fg-2);
+}

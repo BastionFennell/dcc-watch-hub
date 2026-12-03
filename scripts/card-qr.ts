@@ -1,12 +1,12 @@
 /**
  * The cast cards' QR codes, as pure functions (015 FR-1502, FR-1506).
  *
- * Each card shows a code that opens the card itself, so the person holding the
- * phone can hand their card to someone else's. The decisions live here; the
+ * Each card shows a code that opens that member's own page (`/cast/<id>`) on
+ * the phone pointed at it. The decisions live here; the
  * script beside this file (`build-card-qr.ts`) is paths and bytes.
  */
 import QRCode from 'qrcode';
-import { cardPath } from '../src/site/cast';
+import { castMemberPath } from '../src/site/cast';
 
 export interface CardQrTarget {
   /** The cast member's id; the file is `<id>.svg`. */
@@ -25,7 +25,7 @@ export function cardQrTargets(cast: unknown, canonicalBase: string): CardQrTarge
   for (const member of members) {
     const id = (member as { id?: unknown } | null)?.id;
     if (typeof id !== 'string' || id === '') continue;
-    targets.push({ id, url: `${canonicalBase}${cardPath(id)}` });
+    targets.push({ id, url: `${canonicalBase}${castMemberPath(id)}` });
   }
   return targets;
 }

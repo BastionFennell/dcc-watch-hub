@@ -53,7 +53,9 @@ export const WatchPage = sitePage(() => import('./WatchPage'));
 export const CrawlersPage = sitePage(() => import('./CrawlersPage'));
 export const CrawlerPage = sitePage(() => import('./CrawlerPage'));
 export const CastPage = sitePage(() => import('./CastPage'));
-/** 015: one virtual business card per cast member, at `/card/:id`. */
+/** 015: one cast member's own page, at `/cast/:id` - where their card's code lands. */
+export const CastMemberPage = sitePage(() => import('./CastMemberPage'));
+/** 015: the card they hold up, at `/card/:id` - the band and the code. */
 export const CardPage = sitePage(() => import('./CardPage'));
 export const CommunityPage = sitePage(() => import('./CommunityPage'));
 /** Never prerendered, so never preloaded: only a headless browser opens it. */

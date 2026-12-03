@@ -1,7 +1,9 @@
 /** Types for the pure half of `prerender.mjs` (the script itself is plain ESM). */
 export declare const STATIC_ROUTES: string[];
 export declare function crawlerIdIn(route: string): string | null;
+export declare function castMemberIdIn(route: string): string | null;
 export declare function cardIdIn(route: string): string | null;
+export declare function indexableRoutes(routes: string[]): string[];
 export declare function routesFor(crawlers: unknown, cast?: unknown): string[];
 /** Files relative to the build output, e.g. `assets/CastPage-abc.css`. */
 export interface RouteAssets {

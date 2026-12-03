@@ -13,4 +13,7 @@
       (FR-1500..1505)
 - [X] T1506 `scripts/build-card-qr.ts` and the `qrcode` devDependency; `predev`/`prebuild`;
       `.gitignore`. Test. (FR-1502, FR-1506)
+- [X] T1508 Split the card from its landing page: `CastBand`, `CastMemberPage` at `/cast/:id`,
+      the one-screen `CardPage` with no site header; the code targets `/cast/:id`; the sitemap
+      lists member pages only. Tests. (FR-1500..1508)
 - [X] T1507 Full gates and a built-site check at 375 px; decode every QR.

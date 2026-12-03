@@ -1,6 +1,6 @@
 <!--
-Sync Impact 1.5.3 (2026-12-03): PATCH - Principle VIII's route list gains `/card/:id` (one virtual
-business card per cast member, feature 015). No rule changes. CLAUDE.md points at 015.
+Sync Impact 1.5.3 (2026-12-03): PATCH - Principle VIII's route list gains `/cast/:id` (one page per
+cast member) and `/card/:id` (the card whose code opens it), feature 015. No rule changes. CLAUDE.md points at 015.
 Sync Impact 1.5.2 (2026-11-17): PATCH - Principle VIII's route list gains `/cast` (the cast page,
 feature 014) and its first bullet names `cast.json` beside `show.json` and `crawlers.json`. No rule
 changes. CLAUDE.md already points at 014.
@@ -154,7 +154,7 @@ is governed by Principles I, II, IV, and VI, and by these rules of its own:
 
 ### VIII. The Front Door Is the Same Product
 
-Marketing routes (`/`, `/watch`, `/crawlers`, `/crawlers/:id`, `/cast`, `/card/:id`, `/community`) are the
+Marketing routes (`/`, `/watch`, `/crawlers`, `/crawlers/:id`, `/cast`, `/cast/:id`, `/card/:id`, `/community`) are the
 hub's front door, not a second site:
 
 - **Same tokens, header, and data.** They read `show.json`, `crawlers.json` and `cast.json`; they
