@@ -1,7 +1,8 @@
-<!-- SPECKIT START -->
-Active feature: `specs/014-cast-page/` (branch `014-cast-page`) - the `/cast` page: one card per
-real person behind the show (headshot, role, pronouns, bio, links) from `public/data/cast.json`;
-crawler pages credit their player by linking to `/cast#<id>`. Plan: `specs/014-cast-page/plan.md`.
+Active feature: `specs/015-card-and-prelaunch/` (branch `015-card-and-prelaunch`) - `/card/:id`, one
+virtual business card per cast member (photo, role, show pitch, contact, links, a build-time QR of
+the card's own URL); and the pre-launch front door: an episode with an empty `youtubeId` is
+"upcoming" (`hasVideo` in `src/data/show.ts`), never aired, and `/ep/:id` shows a System notice for
+it. Plan: `specs/015-card-and-prelaunch/plan.md`. 014 (`/cast`) is on `main`.
 Features 001-012 are on `main` and documented under `specs/0*/` (013 was a data-only change).
 Read, in order: `.specify/memory/constitution.md`, then `spec.md`, `plan.md`, `research.md`,
 `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md` under the newest `specs/NNN-*/` when a feature is active; otherwise read `specs/008-real-crawlers/spec.md` for the current data model.
