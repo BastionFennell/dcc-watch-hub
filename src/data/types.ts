@@ -150,6 +150,8 @@ export const CAST_LINK_KINDS = [
   'instagram',
   'linktree',
   'beacons',
+  /* 015: a newsletter is not a link hub, and "Links" undersells it. */
+  'substack',
   'links',
 ] as const;
 export type CastLinkKind = (typeof CAST_LINK_KINDS)[number];

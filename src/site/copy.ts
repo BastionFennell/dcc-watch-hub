@@ -195,6 +195,8 @@ export const siteCopy = {
     /** Named link hubs a cast member may use (014). */
     linktree: 'Linktree',
     beacons: 'Beacons',
+    /** A member's newsletter (015). */
+    substack: 'Substack',
     /** Any other link hub or personal site (014): one pill, whatever is behind it. */
     links: 'Links',
   } as const,

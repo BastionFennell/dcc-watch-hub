@@ -79,7 +79,14 @@ describe('CastPage', () => {
   });
 
   it('gives a member with no bio and no links nothing in their place', () => {
-    renderCast();
+    // 015: all five have written theirs now, so the empty state is proved on the
+    // real file with two of them blanked - the shape a new member arrives in.
+    const blanked: CastFile = {
+      cast: realCast.cast.map((each) =>
+        each.id === 'lulu' || each.id === 'bastion' ? { ...each, bio: [], links: [] } : each,
+      ),
+    };
+    renderSite(<CastPage />, { path: '/cast', crawlers: realCrawlers, cast: blanked });
     for (const id of ['lulu', 'bastion']) {
       const element = card(id);
       expect(element.querySelector('ul')).toBeNull();
@@ -97,7 +104,11 @@ describe('CastPage', () => {
     const plays = within(card('madio')).getByRole('link', { name: 'Plays Ronald Hudson' });
     expect(plays).toHaveAttribute('href', '/crawlers/ronald');
     expect(within(card('bastion')).getByText('The System AI').closest('a')).toBeNull();
-    expect(within(card('bastion')).queryAllByRole('link')).toHaveLength(0);
+    // His one link is his own (the show's Discord, 015), not the role line.
+    expect(within(card('bastion')).getAllByRole('link')).toHaveLength(1);
+    expect(
+      within(card('bastion')).getByRole('link', { name: siteCopy.platform.discord }),
+    ).toHaveAttribute('href', 'https://discord.gg/9ezX89epYD');
   });
 
   it('draws the link pills with the right label, address and safety rule', () => {
@@ -106,6 +117,7 @@ describe('CastPage', () => {
       ['madio', siteCopy.platform.beacons, 'https://beacons.ai/madiotu'],
       ['danny', siteCopy.platform.linktree, 'https://linktr.ee/dannyrmendoza'],
       ['sarah', siteCopy.platform.instagram, 'https://www.instagram.com/sarahthegeeky'],
+      ['lulu', siteCopy.platform.substack, 'https://luizabargo.substack.com/'],
     ];
     for (const [id, label, href] of expected) {
       const list = within(card(id)).getByRole('list', {

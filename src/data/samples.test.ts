@@ -55,7 +55,8 @@ const episodeSchemaPath = resolve(root, 'specs/009-mana/contracts/episode.schema
 const showSchemaPath = resolve(root, 'specs/015-card-and-prelaunch/contracts/show.schema.json');
 // 014 amends the roster schema (no `player`) and adds the cast's own.
 const crawlersSchemaPath = resolve(root, 'specs/011-front-door/contracts/crawlers.schema.json');
-const castSchemaPath = resolve(root, 'specs/014-cast-page/contracts/cast.schema.json');
+// 015 adds one link kind (`substack`) to the cast contract.
+const castSchemaPath = resolve(root, 'specs/015-card-and-prelaunch/contracts/cast.schema.json');
 const spellsSchemaPath = resolve(root, 'specs/008-real-crawlers/contracts/spells.schema.json');
 const dataDir = resolve(root, 'public/data');
 

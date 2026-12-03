@@ -1,7 +1,5 @@
 {
   "todo": [
-    "Lulu's bio and links.",
-    "Bastion's bio and links.",
     "Sarah's preferred link (Instagram is a stand-in)."
   ],
   "cast": [
@@ -10,12 +8,24 @@
       "name": "Lulu",
       "pronouns": "she/her",
       "crawlerId": "mimi",
-      "bio": [],
+      "bio": [
+        "Luiza Bargo is a Brazilian writer and graphic designer based in Texas. She got into Dungeons & Dragons during the pandemic, and that interest has broadened into other TTRPGs in the years since. DCC is her first foray into the Actual Play sphere.",
+        "When she isn’t playing, her free time is spent on a variety of creative hobbies, volunteering opportunities, and being smothered by her three cats (who may occasionally show up on stream)."
+      ],
       "photo": {
         "card": "/img/cast/lulu.webp",
         "credit": "/img/cast/lulu-sm.webp"
       },
-      "links": []
+      "links": [
+        {
+          "kind": "instagram",
+          "url": "https://instagram.com/luizabargo"
+        },
+        {
+          "kind": "substack",
+          "url": "https://luizabargo.substack.com/"
+        }
+      ]
     },
     {
       "id": "madio",
@@ -80,12 +90,19 @@
       "name": "Bastion",
       "pronouns": "he/him",
       "role": "The System AI",
-      "bio": [],
+      "bio": [
+        "Bastion (he/him) is an Austin-based game master with 20 years of storytelling, ten years of content creation, and four years of running actual plays behind him. He's a founder with Streaming Rainbow and the voice of the System AI on Dungeon Crawl Cast, which means everything that happens to the characters is technically his fault. He started with Werewolf, lost his heart to Mage, and is still looking for a table that will play it. He loves horror games and using TTRPGs to explore hard feelings with care. Off camera he manages software engineers, dances West Coast Swing, and spends one week a year at Neotropolis, a cyberpunk larp in the Mojave. Want to build something strange together? Get in touch!"
+      ],
       "photo": {
         "card": "/img/cast/bastion.webp",
         "credit": "/img/cast/bastion-sm.webp"
       },
-      "links": []
+      "links": [
+        {
+          "kind": "discord",
+          "url": "https://discord.gg/9ezX89epYD"
+        }
+      ]
     }
   ]
 }
