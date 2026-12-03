@@ -9,7 +9,7 @@ import { CardPage } from './CardPage';
 import { siteCopy } from '../copy';
 import { copy } from '../../copy';
 import { renderSite } from '../../test/renderSite';
-import { makeShow } from '../../test/fixtures';
+import { makeCrawlers, makeShow } from '../../test/fixtures';
 import type { Show } from '../../data/types';
 
 const EMAIL = 'dungeoncrawlcast@gmail.com';
@@ -27,14 +27,28 @@ describe('CardPage', () => {
     expect(within(card).getByRole('heading', { level: 1 })).toHaveTextContent('Vera');
     expect(within(card).getByText('The System AI')).toBeInTheDocument();
     expect(within(card).getByText('she/her')).toBeInTheDocument();
-    // The show is named twice on purpose: the band's brand line and its own section.
-    expect(within(card).getByRole('heading', { level: 2 })).toHaveTextContent('Dungeon Crawl Cast');
+    // Named once, on the band; the show's own section opens with what it is.
+    expect(within(card).getAllByText('Dungeon Crawl Cast')).toHaveLength(1);
+    expect(within(card).getByRole('heading', { level: 2 })).toHaveTextContent(siteCopy.heroEyebrow);
     expect(within(card).getByText(makeShow().pitch as string)).toBeInTheDocument();
   });
 
   it('gives a player the role line /cast prints: the character they play', () => {
     renderCard('danny');
     expect(screen.getByText(siteCopy.castPlays('Ronald Hudson'))).toBeInTheDocument();
+  });
+
+  it('shows a player\'s crawler in the show\'s art, linked to their page', () => {
+    const { unmount } = renderCard('danny');
+    const strip = screen.getByRole('link', { name: /Ronald Hudson/ });
+    expect(strip).toHaveAttribute('href', '/crawlers/stuntman');
+    expect(within(strip).getByText('The Stuntman')).toBeInTheDocument();
+    expect(strip.querySelector('img')).toHaveAttribute('src', makeCrawlers().crawlers[0].art.bust);
+    unmount();
+
+    // The System AI plays nobody, so there is no strip to draw.
+    renderCard('voice');
+    expect(document.querySelector('a[href^="/crawlers/"]')).toBeNull();
   });
 
   it('shows the code the build wrote for this member, named for a screen reader', () => {

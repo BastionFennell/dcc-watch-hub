@@ -33,6 +33,10 @@ who they are on the show, what the show is, how to reach the show, and where to 
   the address itself, when `show.json` carries one. No address, no row.
 - **FR-1504** The card shows the member's own links (`cast.json`) and the show's platforms
   (`show.json`), each only when present.
+- **FR-1507** (design pass, 2026-12-03) The card carries the member's bio from `cast.json` when one
+  is written, at the reading size `/cast` uses. A player's card shows their crawler's bust on its
+  backdrop with the archetype and character name, linked to the crawler's page; it says nothing
+  about the crawler's condition. The code has no caption; its alt text names it.
 - **FR-1505** The card is not in the site navigation. It links to the member's `/cast#id` card and
   to the front page.
 - **FR-1506** The QR images are generated at build time from `cast.json` and the canonical origin.

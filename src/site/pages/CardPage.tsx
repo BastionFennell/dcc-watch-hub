@@ -20,6 +20,8 @@ import { Seo } from '../seo';
 import { siteCopy } from '../copy';
 import { asset } from '../media';
 import { cardPath, cardQrImage, castAnchor } from '../cast';
+import { backdropStyle } from '../backdrop';
+import backdrop from '../backdrop.module.css';
 import { trackOutbound } from '../analytics';
 import { CastLinks } from '../components/CastLinks';
 import { SiteFooter } from '../components/SiteFooter';
@@ -79,7 +81,13 @@ export function CardPage() {
             />
             <div className={styles.whoText}>
               <h1 className={styles.name}>{member.name}</h1>
-              {role === '' ? null : <p className={styles.role}>{role}</p>}
+              {role === '' ? null : (
+                /* The span is the gold: a role that wraps gets a strip per
+                   line instead of one slab with an orphan in it. */
+                <p className={styles.role}>
+                  <span>{role}</span>
+                </p>
+              )}
               {member.pronouns === undefined ? null : (
                 <p className={styles.pronouns}>{member.pronouns}</p>
               )}
@@ -94,11 +102,35 @@ export function CardPage() {
               className={styles.qrImage}
               src={asset(cardQrImage(member.id))}
               alt={siteCopy.cardQrAlt(member.name)}
-              width={240}
-              height={240}
+              width={259}
+              height={259}
               loading="eager"
             />
           </div>
+
+          {/*
+           * A player's crawler, in the show's own art: the bust on their
+           * backdrop, as the roster draws it, and the way to their page. It
+           * says who they are in the show and nothing about how they are doing
+           * (constitution VIII). Someone who plays no crawler has no strip.
+           */}
+          {profile === undefined ? null : (
+            <Link className={styles.crawler} to={`/crawlers/${profile.id}`}>
+              <img
+                className={`${styles.crawlerArt} ${backdrop.backdrop}`}
+                style={backdropStyle(profile)}
+                src={asset(profile.art.bust)}
+                alt=""
+                width={64}
+                height={64}
+                loading="eager"
+              />
+              <span className={styles.crawlerText}>
+                <span className={styles.crawlerArchetype}>{profile.name}</span>
+                <span className={styles.crawlerName}>{profile.characterName}</span>
+              </span>
+            </Link>
+          )}
 
           {member.bio.length === 0 ? null : (
             <div className={styles.bio} data-testid="card-bio">
@@ -113,15 +145,18 @@ export function CardPage() {
           )}
 
           <section className={styles.showBlock} aria-labelledby="card-show">
+            {/*
+             * The band already names the show, so this section opens with what
+             * the show *is* - the gold label the home page and /cast open with.
+             */}
             <div className={styles.showHead}>
-              <h2 className={page.sectionTitle} id="card-show">
-                {show?.title ?? siteCopy.siteName}
+              <h2 className={page.eyebrow} id="card-show">
+                {siteCopy.heroEyebrow}
               </h2>
-              <p className={styles.kicker}>{siteCopy.heroEyebrow}</p>
+              {show?.pitch === undefined || show.pitch === '' ? null : (
+                <p className={styles.pitch}>{show.pitch}</p>
+              )}
             </div>
-            {show?.pitch === undefined || show.pitch === '' ? null : (
-              <p className={styles.pitch}>{show.pitch}</p>
-            )}
 
             {email === undefined || email === '' ? null : (
               <div className={styles.block}>
