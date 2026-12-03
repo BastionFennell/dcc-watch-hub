@@ -26,7 +26,9 @@ describe('CardPage', () => {
     const card = screen.getByTestId('card');
     expect(within(card).getByRole('heading', { level: 1 })).toHaveTextContent('Vera');
     expect(within(card).getByText('The System AI')).toBeInTheDocument();
-    expect(within(card).getByText('Dungeon Crawl Cast')).toBeInTheDocument();
+    expect(within(card).getByText('she/her')).toBeInTheDocument();
+    // The show is named twice on purpose: the band's brand line and its own section.
+    expect(within(card).getByRole('heading', { level: 2 })).toHaveTextContent('Dungeon Crawl Cast');
     expect(within(card).getByText(makeShow().pitch as string)).toBeInTheDocument();
   });
 
@@ -40,7 +42,17 @@ describe('CardPage', () => {
     const code = screen.getByRole('img', { name: siteCopy.cardQrAlt('Vera') });
     expect(code).toHaveAttribute('src', '/img/card-qr/voice.svg');
     expect(code).toHaveAttribute('loading', 'eager');
-    expect(screen.getByText(siteCopy.cardScan)).toBeInTheDocument();
+  });
+
+  it('carries the member\'s bio in their own words, and nothing when it is not written', () => {
+    const { unmount } = renderCard('danny');
+    const bio = screen.getByTestId('card-bio');
+    expect(within(bio).getByText('Two sentences about Danny.')).toBeInTheDocument();
+    expect(within(bio).getByText('And a second paragraph.')).toBeInTheDocument();
+    unmount();
+
+    renderCard('voice');
+    expect(screen.queryByTestId('card-bio')).toBeNull();
   });
 
   it('prints the show address as the link text of a mailto', () => {

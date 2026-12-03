@@ -236,8 +236,7 @@ export const siteCopy = {
    * and scanned onto someone else's. Plain voice, and very little of it - the
    * name, the role, the pitch and the links are all data.
    */
-  /** Under the code: what pointing a camera at it does. */
-  cardScan: 'Scan to open this card',
+  /** The code has no caption (author, 2026-12-03); this names it for a screen reader. */
   cardQrAlt: (name: string) => `QR code for ${name}'s Dungeon Crawl Cast card`,
   /** The label over the show's address; the address itself is the link text. */
   cardContactLabel: 'Contact the show',

@@ -1,7 +1,11 @@
 /*
  * `/card/:id` (015). A card is a card: one 420 px column, centred, at every
  * width. At 375 px it is the screen; on a desktop it is still something you
- * could hold. The shell's own 32 px gap is kept between the card and the footer.
+ * could hold.
+ *
+ * It wears the front door's look the way the Discord block does: a violet band
+ * for the show, a hard gold shadow under the whole object, and gold only where
+ * it is a label (the role) or something to press (the address).
  */
 .page {
   align-items: center;
@@ -10,31 +14,68 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-7);
-  width: 100%;
+  width: calc(100% - 6px);
   max-width: 420px;
   min-width: 0;
-  padding: var(--space-7);
+  /* Room for the offset shadow, so it never touches the page edge on a phone. */
+  margin-right: 6px;
   background: var(--panel);
-  border: var(--border-hairline);
+  border: 1px solid var(--brand-line);
   border-radius: var(--radius-lg);
+  box-shadow: 6px 6px 0 var(--action, transparent);
+  overflow: hidden;
 }
 
-/* ------------------------------------------------------------------- who */
+/* ------------------------------------------------------------------ band */
+
+/*
+ * The show's violet with the page's own halftone and one diagonal of light
+ * across it - the same two moves the site's backdrop makes, at card size.
+ */
+.band {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-7) var(--space-7);
+  background:
+    radial-gradient(rgb(255 255 255 / 9%) 1.4px, transparent 1.6px) 0 0 / 12px 12px,
+    linear-gradient(118deg, transparent 0 56%, rgb(255 255 255 / 9%) 56% 80%, transparent 80%),
+    var(--show, var(--brand-deep));
+  border-bottom: 1px solid var(--brand-line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.brand > img {
+  display: block;
+  flex: none;
+}
 
 .who {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-columns: 96px minmax(0, 1fr);
   align-items: center;
-  column-gap: var(--space-6);
+  column-gap: var(--space-7);
 }
 
 .photo {
   display: block;
-  width: 72px;
-  height: 72px;
+  width: 96px;
+  height: 96px;
   object-fit: cover;
+  border: 2px solid #fff;
   border-radius: var(--radius-md);
+  box-shadow: 4px 4px 0 var(--action-ink, var(--panel-deep));
   /* What shows while the photo loads, or if it never does. */
   background: var(--brand-deep);
 }
@@ -42,64 +83,109 @@
 .whoText {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  align-items: flex-start;
+  gap: var(--space-4);
   min-width: 0;
 }
 
+/* The home page tagline's voice, at a name's size. */
 .name {
-  font-size: var(--text-display);
+  color: #fff;
+  font-size: clamp(26px, 8.5vw, 34px);
   font-weight: 900;
-  line-height: 1.1;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 var(--action-ink, var(--panel-deep));
   overflow-wrap: anywhere;
 }
 
+/* A gold label: dark ink on the action colour, as every label on the site is. */
 .role {
-  color: var(--text);
-  font-size: var(--text-md);
-  font-weight: 600;
-}
-
-.show {
-  color: var(--text-2);
+  padding: 5px 9px;
+  background: var(--action, transparent);
+  color: var(--action-ink, var(--system-pill-fg));
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
+  font-size: var(--text-2xs);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
-/* -------------------------------------------------------------- the code */
+.pronouns {
+  color: #efe6ff;
+  font-size: var(--text-sm);
+}
+
+/* ------------------------------------------------------------------ body */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  padding: var(--space-7);
+  min-width: 0;
+}
 
 /*
  * The one light surface on the site, on purpose: a scanner wants dark squares
- * on white, and the image's own four-module border is part of the code. The
- * white panel is that border continued, so the corners can be rounded without
- * clipping anything a camera needs.
+ * on white. The image carries its own four-module quiet zone, so the tile adds
+ * no padding - and its hard violet shadow is outside the code, where a camera
+ * does not care about it.
  */
 .qr {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  margin: 0;
-  padding: var(--space-4) var(--space-4) var(--space-5);
+  align-self: center;
+  width: min(100%, 240px);
+  margin: var(--space-2) 5px var(--space-3) 0;
   background: #fff;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--action-shadow, 4px 4px 0 var(--brand-2));
 }
 
 .qrImage {
   display: block;
-  width: min(100%, 240px);
+  width: 100%;
   height: auto;
   aspect-ratio: 1;
+  border-radius: var(--radius-md);
 }
 
-.qrCaption {
-  color: #131320;
-  font-size: var(--text-sm);
-  font-weight: 600;
+.bio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  color: var(--ink-body);
+  font-size: var(--text-md);
+  line-height: 1.6;
 }
 
 /* -------------------------------------------------------------- the show */
+
+.showBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-top: var(--space-7);
+  border-top: 1px solid var(--hairline);
+  min-width: 0;
+}
+
+.showHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.kicker {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 
 .pitch {
   color: var(--ink-body);
@@ -129,10 +215,12 @@
   align-items: center;
   justify-content: center;
   min-height: 46px;
+  margin-right: 4px;
   padding: 0 var(--space-6);
   border: 1px solid var(--action, var(--brand-line));
   border-radius: var(--radius-md);
   background: var(--action, var(--brand-2));
+  box-shadow: var(--action-shadow, none);
   color: var(--action-ink, var(--brand-fg-2));
   font-size: 15px;
   font-weight: 800;
@@ -154,7 +242,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-6);
-  padding-top: var(--space-6);
+  padding-top: var(--space-5);
   border-top: 1px solid var(--hairline);
 }
 
