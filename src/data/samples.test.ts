@@ -138,9 +138,9 @@ describe('public/data/show.json', () => {
     const show = showRaw as Show;
     expect(show.links.youtube).toBe('https://www.youtube.com/@LightsCameraCrawl');
     expect(show.links.discord).toBe('https://discord.gg/9ezX89epYD');
-    expect(show.links.tiktok).toBe('https://www.tiktok.com/@dungeoncrawlcast');
-    expect(show.links.bluesky).toBe('https://bsky.app/profile/dungeoncrawlcast.bsky.social');
-    expect(show.links.instagram).toBe('https://www.instagram.com/dungeoncrawlcast/');
+    expect(show.links.tiktok).toBe('https://www.tiktok.com/@lightscameracrawl');
+    expect(show.links.bluesky).toBe('https://bsky.app/profile/lightscameracrawl.bsky.social');
+    expect(show.links.instagram).toBe('https://www.instagram.com/lightscameracrawl/');
     for (const url of Object.values(show.links)) expect(url).not.toMatch(/REPLACE_ME|TODO/);
   });
 });

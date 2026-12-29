@@ -63,9 +63,9 @@
   "links": {
     "youtube": "https://www.youtube.com/@LightsCameraCrawl",
     "discord": "https://discord.gg/9ezX89epYD",
-    "tiktok": "https://www.tiktok.com/@dungeoncrawlcast",
-    "bluesky": "https://bsky.app/profile/dungeoncrawlcast.bsky.social",
-    "instagram": "https://www.instagram.com/dungeoncrawlcast/"
+    "tiktok": "https://www.tiktok.com/@lightscameracrawl",
+    "bluesky": "https://bsky.app/profile/lightscameracrawl.bsky.social",
+    "instagram": "https://www.instagram.com/lightscameracrawl/"
   },
   "registryUrl": "/data/npcs.json",
   "spellsUrl": "/data/spells.json"
