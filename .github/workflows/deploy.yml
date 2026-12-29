@@ -37,13 +37,13 @@ jobs:
       - run: npm run build
         env:
           CHROME_PATH: /usr/bin/google-chrome
-          # The site is served from the custom domain root (dungeoncrawlcast.com), so no
+          # The site is served from the custom domain root (lightscameracrawl.com), so no
           # subpath; set /<repo>/ here if it ever moves back to the project URL.
           VITE_BASE: /
           # Repository variables, both optional: without SITE_URL the canonical
           # origin falls back to the registered domain, and without
           # PLAUSIBLE_DOMAIN no analytics is loaded at all.
-          VITE_SITE_URL: ${{ vars.SITE_URL || 'https://dungeoncrawlcast.com' }}
+          VITE_SITE_URL: ${{ vars.SITE_URL || 'https://lightscameracrawl.com' }}
           VITE_PLAUSIBLE_DOMAIN: ${{ vars.PLAUSIBLE_DOMAIN }}
       - uses: actions/upload-pages-artifact@v3
         with:

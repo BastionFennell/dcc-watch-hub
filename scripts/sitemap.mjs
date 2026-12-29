@@ -14,7 +14,7 @@ import { indexableRoutes, routesFor } from './prerender.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-const DEFAULT_SITE_URL = 'https://dungeoncrawlcast.com';
+const DEFAULT_SITE_URL = 'https://lightscameracrawl.com';
 
 function escapeXml(value) {
   return value

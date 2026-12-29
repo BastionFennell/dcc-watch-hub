@@ -374,7 +374,7 @@ describe('the crawler dossier on the page', () => {
     expect(window.location.search).toBe('');
     // The canonical link is still the page's own address, unqualified.
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
-      'https://dungeoncrawlcast.com/crawlers/stuntman',
+      'https://lightscameracrawl.com/crawlers/stuntman',
     );
   });
 

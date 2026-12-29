@@ -43,7 +43,7 @@ export interface SeoProps {
   jsonLd?: unknown;
 }
 
-const DEFAULT_SITE_URL = 'https://dungeoncrawlcast.com';
+const DEFAULT_SITE_URL = 'https://lightscameracrawl.com';
 
 /** The canonical origin, with no trailing slash. */
 export function siteOrigin(): string {

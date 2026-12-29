@@ -7,8 +7,8 @@ import { buildRobots, buildSitemap, canonicalBase } from './sitemap.mjs';
 
 describe('canonicalBase', () => {
   it('defaults to the registered domain at the root', () => {
-    expect(canonicalBase(undefined, undefined)).toBe('https://dungeoncrawlcast.com');
-    expect(canonicalBase('', '/')).toBe('https://dungeoncrawlcast.com');
+    expect(canonicalBase(undefined, undefined)).toBe('https://lightscameracrawl.com');
+    expect(canonicalBase('', '/')).toBe('https://lightscameracrawl.com');
   });
 
   it('honours VITE_SITE_URL and strips its trailing slash', () => {
@@ -26,13 +26,13 @@ describe('buildSitemap', () => {
   const routes = ['/', '/watch', '/crawlers', '/cast', '/crawlers/harry'];
 
   it('lists every route under the base, in order', () => {
-    const xml = buildSitemap(routes, 'https://dungeoncrawlcast.com');
+    const xml = buildSitemap(routes, 'https://lightscameracrawl.com');
     expect(xml.split('\n').filter((line) => line.includes('<loc>'))).toEqual([
-      '  <url><loc>https://dungeoncrawlcast.com/</loc></url>',
-      '  <url><loc>https://dungeoncrawlcast.com/watch</loc></url>',
-      '  <url><loc>https://dungeoncrawlcast.com/crawlers</loc></url>',
-      '  <url><loc>https://dungeoncrawlcast.com/cast</loc></url>',
-      '  <url><loc>https://dungeoncrawlcast.com/crawlers/harry</loc></url>',
+      '  <url><loc>https://lightscameracrawl.com/</loc></url>',
+      '  <url><loc>https://lightscameracrawl.com/watch</loc></url>',
+      '  <url><loc>https://lightscameracrawl.com/crawlers</loc></url>',
+      '  <url><loc>https://lightscameracrawl.com/cast</loc></url>',
+      '  <url><loc>https://lightscameracrawl.com/crawlers/harry</loc></url>',
     ]);
   });
 
@@ -51,8 +51,8 @@ describe('buildSitemap', () => {
 
 describe('buildRobots', () => {
   it('allows everything and points at the sitemap', () => {
-    expect(buildRobots('https://dungeoncrawlcast.com')).toBe(
-      'User-agent: *\nAllow: /\n\nSitemap: https://dungeoncrawlcast.com/sitemap.xml\n',
+    expect(buildRobots('https://lightscameracrawl.com')).toBe(
+      'User-agent: *\nAllow: /\n\nSitemap: https://lightscameracrawl.com/sitemap.xml\n',
     );
   });
 });

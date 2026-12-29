@@ -15,7 +15,7 @@ export function castRole(member: CastMember, profile?: CrawlerProfile): string {
   return profile !== undefined ? siteCopy.castPlays(profile.characterName) : (member.role ?? '');
 }
 
-/** `/cast/madio` -> `dungeoncrawlcast.com/cast/madio`: the address as a person would say it. */
+/** `/cast/madio` -> `lightscameracrawl.com/cast/madio`: the address as a person would say it. */
 export function spokenUrl(path: string): string {
   return absoluteUrl(path).replace(/^[a-z][a-z0-9+.-]*:\/\//i, '');
 }

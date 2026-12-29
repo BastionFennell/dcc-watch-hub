@@ -5,20 +5,20 @@ import { describe, expect, it } from 'vitest';
 import QRCode from 'qrcode';
 import { cardQrSvg, cardQrTargets } from './card-qr';
 
-const BASE = 'https://dungeoncrawlcast.com';
+const BASE = 'https://lightscameracrawl.com';
 
 describe('cardQrTargets', () => {
   it('is one member-page URL per cast member, in file order', () => {
     const cast = { cast: [{ id: 'lulu' }, { id: 'bastion' }] };
     expect(cardQrTargets(cast, BASE)).toEqual([
-      { id: 'lulu', url: 'https://dungeoncrawlcast.com/cast/lulu' },
-      { id: 'bastion', url: 'https://dungeoncrawlcast.com/cast/bastion' },
+      { id: 'lulu', url: 'https://lightscameracrawl.com/cast/lulu' },
+      { id: 'bastion', url: 'https://lightscameracrawl.com/cast/bastion' },
     ]);
   });
 
   it('hangs the pages off a deploy base when there is one', () => {
     expect(cardQrTargets({ cast: [{ id: 'madio' }] }, `${BASE}/hub`)[0]?.url).toBe(
-      'https://dungeoncrawlcast.com/hub/cast/madio',
+      'https://lightscameracrawl.com/hub/cast/madio',
     );
   });
 

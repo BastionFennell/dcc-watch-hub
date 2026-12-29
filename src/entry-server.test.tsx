@@ -50,11 +50,11 @@ describe('render', () => {
     // Harry's concept is not written yet, so the archetype carries the meta.
     expect(head).toContain(`<meta${M} name="description" content="Harold Wallace - Harry on`);
     expect(head).toContain(
-      `<link${M} rel="canonical" href="https://dungeoncrawlcast.com/crawlers/harry" />`,
+      `<link${M} rel="canonical" href="https://lightscameracrawl.com/crawlers/harry" />`,
     );
     expect(head).toContain(`<meta${M} property="og:type" content="profile" />`);
     expect(head).toContain(
-      `<meta${M} property="og:image" content="https://dungeoncrawlcast.com/og/crawler-harry.png" />`,
+      `<meta${M} property="og:image" content="https://lightscameracrawl.com/og/crawler-harry.png" />`,
     );
   });
 
@@ -63,7 +63,7 @@ describe('render', () => {
     expect(head).toContain(`<title${M}>Episode 1 - The World Dungeon · System feed</title>`);
     expect(head).toContain(`<meta${M} property="og:type" content="video.other" />`);
     expect(head).toContain(
-      `<meta${M} property="og:image" content="https://dungeoncrawlcast.com/og/ep1.png" />`,
+      `<meta${M} property="og:image" content="https://lightscameracrawl.com/og/ep1.png" />`,
     );
   });
 
@@ -96,7 +96,7 @@ describe('render', () => {
       const { html, head } = render('/watch', data('/watch'));
       expect(html).toContain('href="/dcc-watch-hub/crawlers"');
       expect(html).toContain('href="/dcc-watch-hub/ep/1"');
-      expect(head).toContain('https://dungeoncrawlcast.com/dcc-watch-hub/watch');
+      expect(head).toContain('https://lightscameracrawl.com/dcc-watch-hub/watch');
     } finally {
       vi.unstubAllEnvs();
     }
