@@ -28,7 +28,7 @@ describe('CastMemberPage', () => {
     expect(within(card).getByText('The System AI')).toBeInTheDocument();
     expect(within(card).getByText('she/her')).toBeInTheDocument();
     // Named once, on the band; the show's own section opens with what it is.
-    expect(within(card).getAllByText('Dungeon Crawl Cast')).toHaveLength(1);
+    expect(within(card).getAllByText('Lights, Camera, Crawl')).toHaveLength(1);
     expect(within(card).getByRole('heading', { level: 2 })).toHaveTextContent(siteCopy.heroEyebrow);
     expect(within(card).getByText(makeShow().pitch as string)).toBeInTheDocument();
   });

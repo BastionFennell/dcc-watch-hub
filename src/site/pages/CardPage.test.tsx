@@ -26,7 +26,7 @@ describe('CardPage', () => {
     expect(within(card).getByRole('heading', { level: 1 })).toHaveTextContent('Vera');
     expect(within(card).getByText('The System AI')).toBeInTheDocument();
     expect(within(card).getByText('she/her')).toBeInTheDocument();
-    expect(within(card).getByText('Dungeon Crawl Cast')).toBeInTheDocument();
+    expect(within(card).getByText('Lights, Camera, Crawl')).toBeInTheDocument();
   });
 
   it('gives a player the character they play', () => {

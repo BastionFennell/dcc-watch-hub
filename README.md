@@ -1,10 +1,10 @@
-# Dungeon Crawl Cast - System Feed
+# Lights, Camera, Crawl - System Feed
 
 > The System's broadcast feed: every recap episode plays with a live crawler status overlay -
 > party vitals, event ticker, achievements and sponsors - synced to the playhead, and never a
 > frame ahead of it.
 
-A static watch-along site for the Dungeon Crawl Cast actual play show. A prerendered marketing
+A static watch-along site for the Lights, Camera, Crawl actual play show. A prerendered marketing
 front door (home, archive, roster, crawler pages, links), one page per recap episode, one Dungeon
 Codex of everyone the party has met, no backend, no accounts, no database.
 

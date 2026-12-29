@@ -38,7 +38,7 @@ import { quietBody, quietTitle } from '../site/dossier/quiet';
 
 export function makeShow(): Show {
   return {
-    title: 'Dungeon Crawl Cast',
+    title: 'Lights, Camera, Crawl',
     // 011: the front door's copy. The hub ignores all three.
     tagline: 'Heart and chaos in the World Dungeon.',
     pitch: 'Five people from a film crew. One apocalypse.',

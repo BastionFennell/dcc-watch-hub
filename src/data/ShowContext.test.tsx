@@ -67,7 +67,7 @@ describe('ShowProvider', () => {
     embed({ route: '/', show: makeShow(), crawlers: makeCrawlers(), status: null });
     mount();
     expect(screen.getByTestId('loading')).toHaveTextContent('false');
-    expect(screen.getByTestId('title')).toHaveTextContent('Dungeon Crawl Cast');
+    expect(screen.getByTestId('title')).toHaveTextContent('Lights, Camera, Crawl');
     expect(asked).toEqual([]);
   });
 
@@ -84,7 +84,7 @@ describe('ShowProvider', () => {
     const asked = stubFetch();
     embed({ route: '/', show: { title: 'broken' }, crawlers: null, status: null });
     mount();
-    await waitFor(() => expect(screen.getByTestId('title')).toHaveTextContent('Dungeon Crawl'));
+    await waitFor(() => expect(screen.getByTestId('title')).toHaveTextContent('Lights, Camera, Crawl'));
     expect(asked).toEqual(['/data/show.json']);
     expect(warn).toHaveBeenCalled();
     warn.mockRestore();
@@ -99,6 +99,6 @@ describe('ShowProvider', () => {
     await waitFor(() => expect(screen.getByTestId('error')).toHaveTextContent('DataError'));
     fail = false;
     act(() => screen.getByRole('button', { name: 'reload' }).click());
-    await waitFor(() => expect(screen.getByTestId('title')).toHaveTextContent('Dungeon Crawl'));
+    await waitFor(() => expect(screen.getByTestId('title')).toHaveTextContent('Lights, Camera, Crawl'));
   });
 });

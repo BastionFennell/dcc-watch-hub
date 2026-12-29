@@ -12,7 +12,7 @@ import { HeadCollector, HeadCollectorProvider, Seo, absoluteUrl, siteOrigin } fr
 const M = ' data-dcc-head';
 
 const props = {
-  title: 'Harry - Dungeon Crawl Cast',
+  title: 'Harry - Lights, Camera, Crawl',
   description: 'The crawler, and the person behind him.',
   canonicalPath: '/crawlers/harry',
 };
@@ -82,14 +82,14 @@ describe('Seo on the server', () => {
   it('collects the head as a string, in a fixed order', () => {
     const { head } = serverRender();
     expect(head.split('\n')).toEqual([
-      `<title${M}>Harry - Dungeon Crawl Cast</title>`,
+      `<title${M}>Harry - Lights, Camera, Crawl</title>`,
       `<meta${M} name="description" content="The crawler, and the person behind him." />`,
       `<link${M} rel="canonical" href="https://lightscameracrawl.com/crawlers/harry" />`,
-      `<meta${M} property="og:title" content="Harry - Dungeon Crawl Cast" />`,
+      `<meta${M} property="og:title" content="Harry - Lights, Camera, Crawl" />`,
       `<meta${M} property="og:description" content="The crawler, and the person behind him." />`,
       `<meta${M} property="og:url" content="https://lightscameracrawl.com/crawlers/harry" />`,
       `<meta${M} property="og:type" content="website" />`,
-      `<meta${M} property="og:site_name" content="Dungeon Crawl Cast" />`,
+      `<meta${M} property="og:site_name" content="Lights, Camera, Crawl" />`,
       `<meta${M} name="twitter:card" content="summary" />`,
     ]);
   });
@@ -119,7 +119,7 @@ describe('Seo on the server', () => {
    */
   it('emits the hoistables at the start of the html, ahead of the app', () => {
     const { html } = serverRender();
-    expect(html.startsWith('<title>Harry - Dungeon Crawl Cast</title>')).toBe(true);
+    expect(html.startsWith('<title>Harry - Lights, Camera, Crawl</title>')).toBe(true);
     expect(html).toContain('<div id="app"><p>body</p></div>');
   });
 
