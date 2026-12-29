@@ -38,7 +38,7 @@ describe('parseYouTubeId', () => {
     expect(parseYouTubeId('too-short')).toBeNull();
     expect(parseYouTubeId(`${ID}TOOLONG`)).toBeNull();
     expect(parseYouTubeId('https://vimeo.com/123456789')).toBeNull();
-    expect(parseYouTubeId('https://www.youtube.com/@DungeonCrawlCast')).toBeNull();
+    expect(parseYouTubeId('https://www.youtube.com/@LightsCameraCrawl')).toBeNull();
     expect(parseYouTubeId('https://www.youtube.com/playlist?list=PL123')).toBeNull();
     expect(parseYouTubeId('https://www.youtube.com/watch?v=short')).toBeNull();
     expect(parseYouTubeId('https://www.youtube.com/watch')).toBeNull();

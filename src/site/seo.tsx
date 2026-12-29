@@ -118,7 +118,7 @@ function headPairs(props: SeoProps): [string, string][] {
     ],
     ['og:url', `<meta${MARK} property="og:url" content="${escapeAttribute(url)}" />`],
     ['og:type', `<meta${MARK} property="og:type" content="${escapeAttribute(ogType ?? 'website')}" />`],
-    ['og:site_name', `<meta${MARK} property="og:site_name" content="Dungeon Crawl Cast" />`],
+    ['og:site_name', `<meta${MARK} property="og:site_name" content="Lights, Camera, Crawl" />`],
     [
       'twitter:card',
       `<meta${MARK} name="twitter:card" content="${image === undefined ? 'summary' : 'summary_large_image'}" />`,
@@ -207,7 +207,7 @@ export function Seo(props: SeoProps) {
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
       <meta property="og:type" content={ogType ?? 'website'} />
-      <meta property="og:site_name" content="Dungeon Crawl Cast" />
+      <meta property="og:site_name" content="Lights, Camera, Crawl" />
       <meta name="twitter:card" content={image === undefined ? 'summary' : 'summary_large_image'} />
       {image === undefined ? null : (
         <>

@@ -46,7 +46,7 @@ describe('render', () => {
 
   it("returns the page's own head, seeded from the show and overwritten by <Seo>", () => {
     const { head } = render('/crawlers/harry', data('/crawlers/harry'));
-    expect(head).toContain(`<title${M}>Harold Wallace · Dungeon Crawl Cast</title>`);
+    expect(head).toContain(`<title${M}>Harold Wallace · Lights, Camera, Crawl</title>`);
     // Harry's concept is not written yet, so the archetype carries the meta.
     expect(head).toContain(`<meta${M} name="description" content="Harold Wallace - Harry on`);
     expect(head).toContain(
@@ -69,7 +69,7 @@ describe('render', () => {
 
   it('falls back to the default head when the payload carries no show', () => {
     const { head } = render('/', { route: '/', show: null, crawlers: null, status: null });
-    expect(head).toContain(`<title${M}>Dungeon Crawl Cast</title>`);
+    expect(head).toContain(`<title${M}>Lights, Camera, Crawl</title>`);
     expect(head).toContain(
       `<meta${M} name="description" content="A Dungeon Crawler Carl actual play." />`,
     );

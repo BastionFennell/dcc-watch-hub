@@ -36,7 +36,7 @@ const TEMPLATE = `<!doctype html>
       name="description"
       content="The System's broadcast feed."
     />
-    <title data-dcc-shell>Dungeon Crawl Cast · System Feed</title>
+    <title data-dcc-shell>Lights, Camera, Crawl · System Feed</title>
   </head>
   <body>
     <div id="root"></div>
@@ -149,7 +149,7 @@ describe('injectPage', () => {
       data,
     });
     expect(page).toContain('<title>New</title>');
-    expect(page).not.toContain('Dungeon Crawl Cast · System Feed');
+    expect(page).not.toContain('Lights, Camera, Crawl · System Feed');
     expect(page).toContain('<meta name="description" content="Fresh" />');
     expect(page).not.toContain("The System's broadcast feed.");
     expect(page.match(/<meta name="description"/g)).toHaveLength(1);
@@ -166,7 +166,7 @@ describe('injectPage', () => {
 
   it('keeps the template title when the route produced no head', () => {
     const page = injectPage(TEMPLATE, { head: '', html: '<p>hi</p>', data });
-    expect(page).toContain('<title data-dcc-shell>Dungeon Crawl Cast · System Feed</title>');
+    expect(page).toContain('<title data-dcc-shell>Lights, Camera, Crawl · System Feed</title>');
   });
 
   it('never lets a "$&" in the markup corrupt the page', () => {
@@ -185,7 +185,7 @@ describe('a prerendered page', () => {
     const { html, head } = render(route, data);
     const page = injectPage(TEMPLATE, { head, html, data });
 
-    expect(page).toContain(`<title${M}>Community · Dungeon Crawl Cast</title>`);
+    expect(page).toContain(`<title${M}>Community · Lights, Camera, Crawl</title>`);
     expect(page).toContain('Keep up with the crawl');
     expect(page).toContain('<div id="root"><div class=');
     const payload = page

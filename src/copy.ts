@@ -8,7 +8,7 @@
  */
 export const copy = {
   // Identity
-  siteTitle: 'Dungeon Crawl Cast',
+  siteTitle: 'Lights, Camera, Crawl',
   systemFeedPill: 'System feed',
   systemLabel: 'The System',
   systemTag: 'SYSTEM',
@@ -163,7 +163,7 @@ export const copy = {
   /* --- appended by T025–T029 (archive navigation) --- */
 
   /** Document title suffix: the show is always the broadcaster. */
-  pageTitle: (name: string) => `${name} · Dungeon Crawl Cast`,
+  pageTitle: (name: string) => `${name} · Lights, Camera, Crawl`,
   /**
    * A hub page's document title (011 T1126). The front door is the show;
    * inside an episode the viewer is watching the System feed, and the tab

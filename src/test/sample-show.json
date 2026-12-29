@@ -1,5 +1,5 @@
 {
-  "title": "Dungeon Crawl Cast",
+  "title": "Lights, Camera, Crawl",
   "tagline": "Came for the movie. Stayed for the show.",
   "pitch": "A film crew was on set when Earth was demolished. Now the actress, the stuntman, the first AD and the psychic are contestants in the World Dungeon.",
   "cadence": "New crawls every week.",
@@ -61,11 +61,11 @@
     }
   ],
   "links": {
-    "youtube": "https://www.youtube.com/@DungeonCrawlCast",
+    "youtube": "https://www.youtube.com/@LightsCameraCrawl",
     "discord": "https://discord.gg/9ezX89epYD",
-    "tiktok": "https://www.tiktok.com/@dungeoncrawlcast",
-    "bluesky": "https://bsky.app/profile/dungeoncrawlcast.bsky.social",
-    "instagram": "https://www.instagram.com/dungeoncrawlcast/"
+    "tiktok": "https://www.tiktok.com/@lightscameracrawl",
+    "bluesky": "https://bsky.app/profile/lightscameracrawl.bsky.social",
+    "instagram": "https://www.instagram.com/lightscameracrawl/"
   },
   "registryUrl": "/data/npcs.json",
   "spellsUrl": "/data/spells.json"

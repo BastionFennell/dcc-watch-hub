@@ -41,7 +41,7 @@ export function StudioHomePage() {
   const storageOk = storageAvailable();
 
   useEffect(() => {
-    document.title = 'Studio - Dungeon Crawl Cast';
+    document.title = 'Studio - Lights, Camera, Crawl';
   }, []);
 
   const refresh = useCallback(() => setDrafts(listDrafts()), []);

@@ -1,10 +1,10 @@
-# Dungeon Crawl Cast - System Feed
+# Lights, Camera, Crawl - System Feed
 
 > The System's broadcast feed: every recap episode plays with a live crawler status overlay -
 > party vitals, event ticker, achievements and sponsors - synced to the playhead, and never a
 > frame ahead of it.
 
-A static watch-along site for the Dungeon Crawl Cast actual play show. A prerendered marketing
+A static watch-along site for the Lights, Camera, Crawl actual play show. A prerendered marketing
 front door (home, archive, roster, crawler pages, links), one page per recap episode, one Dungeon
 Codex of everyone the party has met, no backend, no accounts, no database.
 
@@ -1271,7 +1271,7 @@ The episodes those crawlers appear in (events, ticker copy, NPCs, map) are still
 | `episodes[1].title` | `"Episode 2 - The Meat District"` | the real episode title |
 | `episodes[2].title` | `"Episode 3 - Descent"` | the real episode title |
 | `links.discord` | `"https://discord.gg/9ezX89epYD"` | filled (2026-09-25); tiktok, bluesky, instagram too |
-| `links.youtube` | `"https://www.youtube.com/@DungeonCrawlCast"` | confirm this is the real channel URL |
+| `links.youtube` | `"https://www.youtube.com/@LightsCameraCrawl"` | confirm this is the real channel URL |
 | `links.tiktok` / `links.bluesky` / `links.instagram` | filled (2026-09-25) | - |
 | `trailerYoutubeId` | **absent** - the home page falls back to the newest episode's embed | the trailer's video id, once a trailer is cut |
 | `episodes[*].premiereAt` / `hubLiveAt` | sample dates in August and September 2026, two days apart | the real premiere, and the premiere + 48 h hub unlock |

@@ -19,7 +19,7 @@ const LIVE_AT = '2026-10-10T17:00:00Z';
 const gate = Date.parse(LIVE_AT);
 
 const links: ShowLinks = {
-  youtube: 'https://www.youtube.com/@DungeonCrawlCast',
+  youtube: 'https://www.youtube.com/@LightsCameraCrawl',
   discord: 'https://discord.gg/REPLACE_ME',
 };
 

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Dungeon Crawl Cast Watch Hub — the System's broadcast feed",
+  "description": "Lights, Camera, Crawl Watch Hub — the System's broadcast feed",
   "engines": {
     "node": ">=20.9 <21 || >=22"
   },

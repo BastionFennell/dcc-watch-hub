@@ -16,13 +16,13 @@
  */
 export const metaCopy = {
   /** The brand, spelled once. */
-  siteName: 'Dungeon Crawl Cast',
+  siteName: 'Lights, Camera, Crawl',
 
   // The head every prerendered route starts from, before its own <Seo> (if it
   // has one) overwrites it. The show's own `title` / `pitch` win when present.
-  defaultTitle: 'Dungeon Crawl Cast',
+  defaultTitle: 'Lights, Camera, Crawl',
   defaultDescription: 'A Dungeon Crawler Carl actual play.',
-  pageTitle: (page: string) => `${page} · Dungeon Crawl Cast`,
+  pageTitle: (page: string) => `${page} · Lights, Camera, Crawl`,
   /** The 404's head; the page's body copy stays the System's (src/copy.ts). */
   notFoundTitle: 'Not found',
 

@@ -59,7 +59,7 @@ export const siteCopy = {
    */
   footerNavLabel: 'Footer',
   footerDisclaimer: 'Not affiliated with Matt Dinniman or Renegade Game Studios.',
-  footerRights: '© Dungeon Crawl Cast',
+  footerRights: '© Lights, Camera, Crawl',
 
   // --- /watch
   watchTitle: 'Every episode',
@@ -174,7 +174,7 @@ export const siteCopy = {
 
   // --- /community
   communityTitle: 'Keep up with the crawl',
-  communityLead: 'Watch new episodes, follow the cast, and join the Dungeon Crawl Cast community.',
+  communityLead: 'Watch new episodes, follow the cast, and join the Lights, Camera, Crawl community.',
   /** The Discord card on /community (the home strip keeps `discordBody`). */
   communityDiscordBody:
     'Talk episodes, swap floor theories, share your favorite moments, and hang out with other crawlers between sessions.',
@@ -206,16 +206,16 @@ export const siteCopy = {
   playLabel: (title: string) => `Play ${title}`,
 
   // --- share images and per-page heads
-  watchDescription: 'Every episode of Dungeon Crawl Cast, filed by floor.',
-  crawlersDescription: 'The four crawlers of Dungeon Crawl Cast, and the players behind them.',
+  watchDescription: 'Every episode of Lights, Camera, Crawl, filed by floor.',
+  crawlersDescription: 'The four crawlers of Lights, Camera, Crawl, and the players behind them.',
   /*
    * A crawler whose concept is not written yet still needs a description: the
    * archetype is the one line about them that is always true (011 R2).
    */
   crawlerDescription: (name: string, concept: string, archetype: string) =>
-    concept === '' ? `${name} - ${archetype} on Dungeon Crawl Cast.` : `${name}. ${concept}`,
+    concept === '' ? `${name} - ${archetype} on Lights, Camera, Crawl.` : `${name}. ${concept}`,
   communityDescription:
-    'Discord, YouTube and everywhere else Dungeon Crawl Cast turns up, plus how often new crawls land.',
+    'Discord, YouTube and everywhere else Lights, Camera, Crawl turns up, plus how often new crawls land.',
 
   /* ------------------------------------------------------ the cast (014) */
   /*
@@ -226,7 +226,7 @@ export const siteCopy = {
   castTitle: 'The cast',
   castLead: 'The people behind the crawlers, and the voice of the System.',
   castDescription:
-    'Meet the cast of Dungeon Crawl Cast: the four players behind the crawlers and the voice of the System.',
+    'Meet the cast of Lights, Camera, Crawl: the four players behind the crawlers and the voice of the System.',
   /** A player's role line; the character's name and nothing about their fate. */
   castPlays: (characterName: string) => `Plays ${characterName}`,
   /** Names one card's link list, so five lists on one page are told apart. */
@@ -239,7 +239,7 @@ export const siteCopy = {
    * name, the role, the pitch and the links are all data.
    */
   /** The code has no caption (author, 2026-12-03); this names it for a screen reader. */
-  cardQrAlt: (name: string) => `QR code for ${name}'s Dungeon Crawl Cast page`,
+  cardQrAlt: (name: string) => `QR code for ${name}'s Lights, Camera, Crawl page`,
   /** The card's head: it is a tool for the cast, so it says what it is. */
   cardTitle: (name: string) => `${name}'s card`,
   /** On a member's page: the way to the card they hold up. */
@@ -250,5 +250,5 @@ export const siteCopy = {
   cardMeetTheCast: 'Meet the cast',
   cardAboutTheShow: 'About the show',
   cardDescription: (name: string, role: string) =>
-    role === '' ? `${name} on Dungeon Crawl Cast.` : `${name} - ${role} on Dungeon Crawl Cast.`,
+    role === '' ? `${name} on Lights, Camera, Crawl.` : `${name} - ${role} on Lights, Camera, Crawl.`,
 } as const;
