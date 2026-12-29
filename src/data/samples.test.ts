@@ -136,7 +136,7 @@ describe('public/data/show.json', () => {
    */
   it('carries all five real social links (author, 2026-09-25)', () => {
     const show = showRaw as Show;
-    expect(show.links.youtube).toBe('https://www.youtube.com/@DungeonCrawlCast');
+    expect(show.links.youtube).toBe('https://www.youtube.com/@LightsCameraCrawl');
     expect(show.links.discord).toBe('https://discord.gg/9ezX89epYD');
     expect(show.links.tiktok).toBe('https://www.tiktok.com/@dungeoncrawlcast');
     expect(show.links.bluesky).toBe('https://bsky.app/profile/dungeoncrawlcast.bsky.social');

@@ -79,7 +79,7 @@ export function makeShow(): Show {
       },
     ],
     links: {
-      youtube: 'https://www.youtube.com/@DungeonCrawlCast',
+      youtube: 'https://www.youtube.com/@LightsCameraCrawl',
       discord: 'https://discord.gg/REPLACE_ME',
     },
     registryUrl: '/data/npcs.json',
