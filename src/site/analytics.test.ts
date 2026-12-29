@@ -27,8 +27,8 @@ describe('analyticsDomain', () => {
   });
 
   it('is the configured domain otherwise', () => {
-    vi.stubEnv('VITE_PLAUSIBLE_DOMAIN', 'dungeoncrawlcast.com');
-    expect(analyticsDomain()).toBe('dungeoncrawlcast.com');
+    vi.stubEnv('VITE_PLAUSIBLE_DOMAIN', 'lightscameracrawl.com');
+    expect(analyticsDomain()).toBe('lightscameracrawl.com');
   });
 });
 
@@ -40,19 +40,19 @@ describe('installAnalytics', () => {
   });
 
   it('appends the outbound-links script once, tagged with the domain', () => {
-    vi.stubEnv('VITE_PLAUSIBLE_DOMAIN', 'dungeoncrawlcast.com');
+    vi.stubEnv('VITE_PLAUSIBLE_DOMAIN', 'lightscameracrawl.com');
     installAnalytics();
     installAnalytics();
     const scripts = document.head.querySelectorAll('script#plausible-analytics');
     expect(scripts).toHaveLength(1);
     const script = scripts[0] as HTMLScriptElement;
     expect(script.src).toBe('https://plausible.io/js/script.outbound-links.js');
-    expect(script.getAttribute('data-domain')).toBe('dungeoncrawlcast.com');
+    expect(script.getAttribute('data-domain')).toBe('lightscameracrawl.com');
     expect(script.defer).toBe(true);
   });
 
   it('queues events fired before the script lands', () => {
-    vi.stubEnv('VITE_PLAUSIBLE_DOMAIN', 'dungeoncrawlcast.com');
+    vi.stubEnv('VITE_PLAUSIBLE_DOMAIN', 'lightscameracrawl.com');
     installAnalytics();
     track('hub_open', { episode: 3 });
     expect(window.plausible?.q).toEqual([['hub_open', { props: { episode: 3 } }]]);

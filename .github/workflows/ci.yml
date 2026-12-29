@@ -12,7 +12,7 @@ env:
   CHROME_PATH: /usr/bin/google-chrome
   # The canonical origin baked into <link rel=canonical>, og:url and sitemap.xml.
   # Set the SITE_URL repository variable once the domain is registered.
-  VITE_SITE_URL: ${{ vars.SITE_URL || 'https://dungeoncrawlcast.com' }}
+  VITE_SITE_URL: ${{ vars.SITE_URL || 'https://lightscameracrawl.com' }}
 
 jobs:
   verify:

@@ -23,7 +23,7 @@ describe('episodeVideoObject', () => {
     expect(video['@type']).toBe('VideoObject');
     expect(video.name).toBe(episode.title);
     expect(video.description).toBe('The stairs down are open.');
-    expect(video.thumbnailUrl).toBe('https://dungeoncrawlcast.com/og/ep1.png');
+    expect(video.thumbnailUrl).toBe('https://lightscameracrawl.com/og/ep1.png');
     expect(video.uploadDate).toBe('2026-10-08T17:00:00Z');
     expect(video.embedUrl).toBe(`https://www.youtube.com/embed/${episode.youtubeId}`);
   });
@@ -50,6 +50,6 @@ describe('episodeListJsonLd', () => {
     expect(list['@type']).toBe('ItemList');
     const items = list.itemListElement as { position: number; url: string }[];
     expect(items.map((item) => item.position)).toEqual([1, 2, 3]);
-    expect(items[0].url).toBe('https://dungeoncrawlcast.com/ep/1');
+    expect(items[0].url).toBe('https://lightscameracrawl.com/ep/1');
   });
 });

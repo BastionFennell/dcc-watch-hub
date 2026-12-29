@@ -23,7 +23,7 @@ afterEach(() => vi.unstubAllEnvs());
 
 describe('siteOrigin / absoluteUrl', () => {
   it('defaults to the registered domain and strips a trailing slash', () => {
-    expect(siteOrigin()).toBe('https://dungeoncrawlcast.com');
+    expect(siteOrigin()).toBe('https://lightscameracrawl.com');
     vi.stubEnv('VITE_SITE_URL', 'https://dcc.example/');
     expect(siteOrigin()).toBe('https://dcc.example');
   });
@@ -31,7 +31,7 @@ describe('siteOrigin / absoluteUrl', () => {
   it('adds the deploy base to a root-relative path', () => {
     vi.stubEnv('BASE_URL', '/dcc-watch-hub/');
     expect(absoluteUrl('/crawlers/harry')).toBe(
-      'https://dungeoncrawlcast.com/dcc-watch-hub/crawlers/harry',
+      'https://lightscameracrawl.com/dcc-watch-hub/crawlers/harry',
     );
   });
 
@@ -48,7 +48,7 @@ describe('Seo in the browser', () => {
       document.head.querySelector('meta[name="description"]')?.getAttribute('content'),
     ).toBe(props.description);
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
-      'https://dungeoncrawlcast.com/crawlers/harry',
+      'https://lightscameracrawl.com/crawlers/harry',
     );
     expect(document.head.querySelector('meta[property="og:type"]')?.getAttribute('content')).toBe(
       'website',
@@ -84,10 +84,10 @@ describe('Seo on the server', () => {
     expect(head.split('\n')).toEqual([
       `<title${M}>Harry - Dungeon Crawl Cast</title>`,
       `<meta${M} name="description" content="The crawler, and the person behind him." />`,
-      `<link${M} rel="canonical" href="https://dungeoncrawlcast.com/crawlers/harry" />`,
+      `<link${M} rel="canonical" href="https://lightscameracrawl.com/crawlers/harry" />`,
       `<meta${M} property="og:title" content="Harry - Dungeon Crawl Cast" />`,
       `<meta${M} property="og:description" content="The crawler, and the person behind him." />`,
-      `<meta${M} property="og:url" content="https://dungeoncrawlcast.com/crawlers/harry" />`,
+      `<meta${M} property="og:url" content="https://lightscameracrawl.com/crawlers/harry" />`,
       `<meta${M} property="og:type" content="website" />`,
       `<meta${M} property="og:site_name" content="Dungeon Crawl Cast" />`,
       `<meta${M} name="twitter:card" content="summary" />`,
@@ -98,7 +98,7 @@ describe('Seo on the server', () => {
     const { head } = serverRender({ ogImage: '/og/crawler-harry.png', ogType: 'profile' });
     expect(head).toContain(`<meta${M} name="twitter:card" content="summary_large_image" />`);
     expect(head).toContain(
-      `<meta${M} property="og:image" content="https://dungeoncrawlcast.com/og/crawler-harry.png" />`,
+      `<meta${M} property="og:image" content="https://lightscameracrawl.com/og/crawler-harry.png" />`,
     );
     expect(head).toContain(`<meta${M} property="og:type" content="profile" />`);
   });

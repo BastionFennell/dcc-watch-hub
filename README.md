@@ -407,7 +407,7 @@ which carries its own `"todo"` (Lulu's and Bastion's bios and links, Sarah's pre
 
 And outside the data files:
 
-5. The domain. `VITE_SITE_URL` defaults to `https://dungeoncrawlcast.com`; registering it is not
+5. The domain. `VITE_SITE_URL` defaults to `https://lightscameracrawl.com`; registering it is not
    something this repo can do.
 6. The Plausible site, if analytics is wanted (`VITE_PLAUSIBLE_DOMAIN`).
 7. Point every social bio at `/community`, which is the URL that page exists for.
@@ -1378,7 +1378,7 @@ Individual steps can be run by hand: `npm run build:status`, `node scripts/prere
 | Variable | Default | What it does |
 |---|---|---|
 | `VITE_BASE` | `/` | deploy sub-path; the Pages workflow sets `/dcc-watch-hub/` |
-| `VITE_SITE_URL` | `https://dungeoncrawlcast.com` | canonical origin for `<link rel=canonical>`, `og:url` and the sitemap |
+| `VITE_SITE_URL` | `https://lightscameracrawl.com` | canonical origin for `<link rel=canonical>`, `og:url` and the sitemap |
 | `VITE_PLAUSIBLE_DOMAIN` | unset | analytics site domain. **Unset means no analytics at all**: no script, no globals, no requests |
 | `CHROME_PATH` | unset | where to find a Chrome for the OG renderer |
 
@@ -1404,7 +1404,7 @@ One-time: repo **Settings → Pages → Source: "GitHub Actions"**.
 
 Then every push to `main` runs `.github/workflows/deploy.yml`, which builds with `VITE_BASE=/`,
 uploads `dist/`, and deploys it. The site is served from the custom domain
-<https://dungeoncrawlcast.com/> (Settings -> Pages -> Custom domain). DNS at the registrar:
+<https://lightscameracrawl.com/> (Settings -> Pages -> Custom domain). DNS at the registrar:
 four `A` records on the apex pointing at `185.199.108.153`, `185.199.109.153`,
 `185.199.110.153`, `185.199.111.153`, and a `CNAME` for `www` pointing at
 `bastionfennell.github.io`. Once the DNS check passes, tick **Enforce HTTPS**. If the site ever

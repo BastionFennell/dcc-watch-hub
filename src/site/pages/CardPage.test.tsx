@@ -44,9 +44,9 @@ describe('CardPage', () => {
 
   it('prints the address the code carries, as a link to the member\'s page', () => {
     renderCard('voice');
-    const link = screen.getByRole('link', { name: 'dungeoncrawlcast.com/cast/voice' });
+    const link = screen.getByRole('link', { name: 'lightscameracrawl.com/cast/voice' });
     expect(link).toHaveAttribute('href', '/cast/voice');
-    expect(spokenUrl('/cast/voice')).toBe('dungeoncrawlcast.com/cast/voice');
+    expect(spokenUrl('/cast/voice')).toBe('lightscameracrawl.com/cast/voice');
   });
 
   it('is one screen: no bio, no contact row, no platforms, no footer', () => {
